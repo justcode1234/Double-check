@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-28T16:57:00Z",
+  "generated_at": "2026-11-28T18:16:00Z",
   "claim_count": 53,
   "status_counts": {
     "verified": 46,
     "verified_manual": 1,
     "verified_historical": 1,
     "peer_attested": 2,
-    "verified_with_disclosed_gaps": 2,
-    "partial": 1
+    "verified_with_disclosed_gaps": 3,
+    "partial": 0
   },
   "category_counts": {
     "Reusability & documentation": 10,
@@ -17,14 +17,13 @@
     "Risk-adjusted return": 7,
     "Qoder & Cloud Agent usage": 5
   },
-  "unresolved": [
-    "C49"
-  ],
+  "unresolved": [],
   "notes": [
     "Matrix distinguishes code/config verification, broker/test evidence, official rules, peer attestation and documented session evidence.",
     "Pending/unresolved items are intentionally not marked complete.",
     "C43 is operationally reconciled with two disclosed audit gaps and an unknown restart initiator.",
-    "C35 has exact identical-input implementation parity; 75 recorded rows differ only after provider historical-bar revisions."
+    "C35 has exact identical-input implementation parity; 75 recorded rows differ only after provider historical-bar revisions.",
+    "C49/C53: multiagent Session sess_00wvr5ftm78cghwkrtok ran 28 Nov UTC (post-trading review); merged output exported to cloud_post_trading_review.md; reporter Schedule sched_74fcc62becf3bb792cbd2d67 active to 30 Nov. Disclosed gaps: MCP tools unavailable at child runtime, two interrupted child threads with coordinator-reproduced findings, skill not executed against session data in Cloud."
   ],
   "critical_submission_blockers": [
     {

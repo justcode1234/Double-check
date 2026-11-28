@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "status": "TEMPLATES_CREATED_WAITING_FOR_RESOURCE_IDS",
+  "status": "DEPLOYED_SESSION_RUNNING_SCHEDULE_ACTIVE",
   "environment_id": "env_00wsa5lz3jkzloiuf9x3",
   "create_order": [
     "researcher_template",
@@ -104,28 +104,28 @@
       }
     ],
     "files": {
-      "<trade_log_file_id>": {
+      "file_00wvoj6sgim0xgmmlyl2": {
         "enabled": true
       },
-      "<decision_log_file_id>": {
+      "file_00wvoir9pr56pugiekdx": {
         "enabled": true
       },
-      "<equity_csv_file_id>": {
+      "file_00wvoizxsip6or164gf0": {
         "enabled": true
       },
-      "<session_performance_file_id>": {
+      "file_00wvoii2hoj5tup8ebnb": {
         "enabled": true
       }
     },
     "skills": [
       {
         "type": "custom",
-        "skill_id": "<two_vote_skill_id>",
-        "version": "<pinned_numeric_version>"
+        "skill_id": "skill_00wvoo38qa4n5u027o3z",
+        "version": "1795887095014422"
       }
     ],
     "vault_ids": [
-      "<moomoo_vault_id>"
+      "vault_00wvpleg6wz5t5yceluk"
     ]
   },
   "risk_auditor_template": {
@@ -146,16 +146,16 @@
     "mcp_servers": [],
     "vaults": {},
     "files": {
-      "<trade_log_file_id>": {
+      "file_00wvoj6sgim0xgmmlyl2": {
         "enabled": true
       },
-      "<decision_log_file_id>": {
+      "file_00wvoir9pr56pugiekdx": {
         "enabled": true
       },
-      "<equity_csv_file_id>": {
+      "file_00wvoizxsip6or164gf0": {
         "enabled": true
       },
-      "<session_performance_file_id>": {
+      "file_00wvoii2hoj5tup8ebnb": {
         "enabled": true
       }
     },
@@ -179,16 +179,16 @@
     "mcp_servers": [],
     "vaults": {},
     "files": {
-      "<trade_log_file_id>": {
+      "file_00wvoj6sgim0xgmmlyl2": {
         "enabled": true
       },
-      "<decision_log_file_id>": {
+      "file_00wvoir9pr56pugiekdx": {
         "enabled": true
       },
-      "<equity_csv_file_id>": {
+      "file_00wvoizxsip6or164gf0": {
         "enabled": true
       },
-      "<session_performance_file_id>": {
+      "file_00wvoii2hoj5tup8ebnb": {
         "enabled": true
       }
     },
@@ -239,19 +239,19 @@
     }
   },
   "forward_session": {
-    "identity_id": "<identity_id>",
+    "identity_id": "idn_b6c943aea360a5dd29ac2efa",
     "template_id": "tmpl_0bc04135c77b7fb26329aee7",
-    "title": "Moo-Moo post-trading review · 28 Nov 2026"
+    "title": "Moo-Moo post-trading review \u00b7 28 Nov 2026"
   },
   "forward_schedule": {
     "name": "Moo-Moo post-trading reporter",
-    "identity_id": "<identity_id>",
+    "identity_id": "idn_b6c943aea360a5dd29ac2efa",
     "template_id": "tmpl_e7993e4b74ad6b0c2843c5d9",
     "environment_id": "env_00wsa5lz3jkzloiuf9x3",
     "initial_events": [
       {
         "type": "user.message",
-        "content": "Read the final post-trading review and produce a concise summary for Slack. Do not trade, access accounts or claim unavailable evidence."
+        "content": "Post-trading review only. Read the bound final evidence files (submission_trade_log.csv, submission_decision_log.csv, submission_equity.csv, session_performance.json) and produce a concise daily summary of the verified five-session results and any risk-control observations. No trading, no account access, no order tools; Moomoo MCP limited to the approved read-only Market Data allowlist. Do not claim unavailable evidence. Label the output 'post-trading review'."
       }
     ],
     "trigger_policy": {
@@ -295,5 +295,35 @@
     "risk_auditor_template": "tmpl_3b2212e5d265af68a23ee422",
     "reporter_template": "tmpl_e7993e4b74ad6b0c2843c5d9",
     "coordinator_template": "tmpl_0bc04135c77b7fb26329aee7"
+  },
+  "bound_resources": {
+    "vault_id": "vault_00wvpleg6wz5t5yceluk",
+    "vault_name": "moomoo-mcp",
+    "vault_created_at": "2026-11-28T17:41:57Z",
+    "vault_oauth": "pending_user_authorization",
+    "skill_id": "skill_00wvoo38qa4n5u027o3z",
+    "skill_version": "1795887095014422",
+    "evidence_file_ids": {
+      "<trade_log_file_id>": "file_00wvoj6sgim0xgmmlyl2",
+      "<decision_log_file_id>": "file_00wvoir9pr56pugiekdx",
+      "<equity_csv_file_id>": "file_00wvoizxsip6or164gf0",
+      "<session_performance_file_id>": "file_00wvoii2hoj5tup8ebnb"
+    },
+    "networking": {
+      "environment_type": "unrestricted",
+      "note": "Forward environment create/update tool schemas expose no host allowlist; least privilege is enforced at tool level: Read/Grep only (no Bash/WebFetch), single declared MCP server https://mcp.moomoo.com/mcp, mcp_toolset default always_deny with nine Market Data always_allow configs."
+    }
+  },
+  "created_resources": {
+    "identity_id": "idn_b6c943aea360a5dd29ac2efa",
+    "identity_external_id": "justcode1234",
+    "session_id": "sess_00wvr5ftm78cghwkrtok",
+    "schedule_id": "sched_74fcc62becf3bb792cbd2d67",
+    "vault_oauth": {
+      "completed_at": "2026-11-28T17:53:00Z",
+      "scopes": "quote:read quote:write",
+      "connection_test": "MCP handshake & auth succeeded"
+    },
+    "slack_sink": "skipped_by_user"
   }
 }

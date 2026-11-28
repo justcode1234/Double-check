@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-11-28T16:56:19Z",
+  "checked_at": "2026-11-28T18:18:30Z",
   "report": "moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Report.html",
   "method": "Local file opened in the in-app browser for content, link and console inspection; HTMLParser link validation; Firefox 320px and 1440px visual captures. Final package audit extracts the lightweight ZIP and revalidates every packaged local link, README/COMPETITION link, manifest hash and forbidden-name/path leak checks.",
   "results": {
-    "local_links": 20,
+    "local_links": 26,
     "missing_local_links": 0,
     "non_packaged_links_neutralized": 4,
     "h1_count": 1,
@@ -50,7 +50,7 @@
     "external_sha256_matches": true,
     "forbidden_entries": 0,
     "private_path_leaks": 0,
-    "payload_file_count": 491,
+    "payload_file_count": 493,
     "status": "PASS"
   },
   "hosted_variant": {
@@ -65,8 +65,8 @@
       "pdf": "Moo-Moo-Submission-Final.pdf",
       "runnable_package": "Moo-Moo-Runnable-Package.zip",
       "clean_room_test": {
-        "checked_at": "2026-11-28T17:05:24Z",
-        "passed": 1237,
+        "checked_at": "2026-11-28T17:51:47Z",
+        "passed": 1241,
         "skipped": 0,
         "failed": 0,
         "subtests_passed": 59,

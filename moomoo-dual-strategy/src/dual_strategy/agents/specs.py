@@ -123,10 +123,13 @@ def _validate_cloud_roles(roles: dict) -> None:
     _exact(roles["revision"], 3, "role revision")
     _require(roles["status"] in ("DEPLOYING", "DEPLOYED"), "invalid role deployment status")
     if roles["status"] == "DEPLOYING":
-        _require(all(roles[key] is None for key in ("identity_id", "vault_id", "schedule_id")),
-                 "deploying role document cannot claim runtime resource IDs")
-        _require(all(not role.get("deployed", False) for role in roles["roles"].values()),
+        _require(all(not role.get("deployed", False) for name, role in roles["roles"].items() if name != "advisor"),
                  "deploying roles cannot claim execution")
+    else:
+        _require(all(role.get("deployed", False) for name, role in roles["roles"].items() if name != "advisor"),
+                 "deployed roles must be marked deployed")
+        _require(all(roles[key] is not None for key in ("identity_id", "vault_id", "coordinator_template_id", "reporter_template_id", "schedule_id")),
+                 "deployed role document is missing runtime resource IDs")
     _exact(roles["mode"], "forward", "role mode")
     _exact(roles["post_trading_review"], True, "post-trading label")
     _require(isinstance(roles["environment_id"], str) and roles["environment_id"].startswith("env_"),
@@ -138,13 +141,24 @@ def _validate_cloud_roles(roles: dict) -> None:
     _optional_id(roles["schedule_id"], "sched_", "Schedule ID")
     for key, role_name in (("coordinator_template_id", "coordinator"), ("reporter_template_id", "reporter")):
         _require(roles[key] == roles["roles"][role_name]["template_id"], f"{key} does not match role Template")
-    _exact(roles["skill"], {"name": "two-vote-signal-check", "skill_id": None, "version": None}, "skill binding")
+    skill = roles["skill"]
+    _exact(set_as_list(skill), ["name", "skill_id", "version"], "skill binding fields")
+    _exact(skill["name"], "two-vote-signal-check", "skill name")
+    _optional_id(skill["skill_id"], "skill_", "Skill ID")
+    if roles["status"] == "DEPLOYED":
+        _require(skill["skill_id"] is not None and skill["version"] is not None,
+                 "deployed role document is missing Skill binding")
+    if skill["skill_id"] is None:
+        _exact(skill["version"], None, "unbound Skill version")
+    else:
+        _require(isinstance(skill["version"], str) and skill["version"].isdigit(),
+                 "bound Skill version must be a numeric string")
     _exact(roles["schedule"], {
         "name": "Moo-Moo post-trading reporter", "template_role": "reporter",
         "trigger_policy": {"type": "cron", "expression": "0 9 * * *", "timezone": "Asia/Shanghai",
                            "start_at": "2026-11-28T09:00:00+08:00", "stop_at": "2026-11-30T23:59:00+08:00"},
         "execution": {"session_mode": "new_session", "max_attempts": 1, "max_concurrent_runs": 1, "timeout_ms": 600000},
-        "sinks": None, "slack_status": "pending_user_app",
+        "sinks": None, "slack_status": "skipped_by_user",
     }, "post-trading schedule")
     _exact(set_as_list(roles["roles"]), sorted(CLOUD_ROLE_NAMES), "role roster")
     for name in CLOUD_ROLE_NAMES:
@@ -185,7 +199,8 @@ def _validate_cloud_roles(roles: dict) -> None:
     ], "researcher tools")
     _exact(researcher["mcp_servers"], [{"type": "url", "name": "moomoo", "url": "https://mcp.moomoo.com/mcp"}],
            "researcher MCP server")
-    _exact(researcher["vaults"], {}, "researcher Vaults")
+    expected_researcher_vaults = {} if roles["vault_id"] is None else {roles["vault_id"]: {"enabled": True}}
+    _exact(researcher["vaults"], expected_researcher_vaults, "researcher Vaults")
     _exact(researcher["allowed_tools"], MARKET_DATA_TOOLS, "Market Data allowlist")
     _exact(researcher["denied_tool_prefixes"], DENIED_TOOL_PREFIXES, "denied tool prefixes")
     _exact(researcher["denied_tools"], DENIED_MOOMOO_TOOLS, "denied Moomoo tools")

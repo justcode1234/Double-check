@@ -9,7 +9,7 @@ import pytest
 import yaml
 
 from dual_strategy.agents.specs import (
-    NY, ROOT, MARKET_DATA_TOOLS, SignalSnapshot, SpecError, _UniqueLoader, config_digest,
+    NY, ROOT, MARKET_DATA_TOOLS, SignalSnapshot, SpecError, _UniqueLoader, _validate_cloud_roles, config_digest,
     load_spec, preview_day, validate_snapshot, validate_spec,
 )
 
@@ -46,13 +46,17 @@ def test_local_only_contract(bundle):
     spec, roles, digest = bundle
     assert len(digest) == 64
     assert spec["status"] == "NOT DEPLOYED"
-    assert roles["status"] == "DEPLOYING"
+    assert roles["status"] == "DEPLOYED"
     assert roles["mode"] == "forward" and roles["post_trading_review"] is True
     assert spec["api_request_ready"] is False
     assert spec["cloud_writes_enabled"] is spec["paper_execution_enabled"] is False
-    assert all(not role.get("deployed", False) for role in roles["roles"].values())
-    assert roles["identity_id"] is roles["vault_id"] is None
-    assert roles["schedule_id"] is None
+    assert all(role.get("deployed", False) for name, role in roles["roles"].items()
+               if name != "advisor")
+    assert roles["skill"]["skill_id"] and isinstance(roles["skill"]["version"], str)
+    assert roles["identity_id"] is not None and roles["identity_id"].startswith("idn_")
+    assert roles["vault_id"] is not None
+    assert roles["roles"]["researcher"]["vaults"] == {roles["vault_id"]: {"enabled": True}}
+    assert roles["schedule_id"] is not None and roles["schedule_id"].startswith("sched_")
     assert roles["coordinator_template_id"] == roles["roles"]["coordinator"]["template_id"]
     assert roles["reporter_template_id"] == roles["roles"]["reporter"]["template_id"]
     assert all(agent["template_id"] for agent in roles["roles"]["coordinator"]["multiagent"]["agents"][:3])
@@ -63,6 +67,62 @@ def test_local_only_contract(bundle):
     assert spec["portfolios"]["A"]["state_namespace"] != spec["portfolios"]["B"]["state_namespace"]
     assert all(p["initial_virtual_nav"] == 50000 and p["state"] == "BLOCKED_SETUP"
                for p in spec["portfolios"].values())
+
+
+def test_deploying_roles_accept_real_resource_ids_without_execution(bundle):
+    _, roles, _ = bundle
+    roles = deepcopy(roles)
+    roles["status"] = "DEPLOYING"
+    for role in roles["roles"].values():
+        if "deployed" in role:
+            role["deployed"] = False
+    roles["identity_id"] = "idn_test"
+    roles["vault_id"] = "vault_test"
+    roles["roles"]["researcher"]["vaults"] = {"vault_test": {"enabled": True}}
+    roles["schedule_id"] = "sched_test"
+    roles["skill"] = {"name": "two-vote-signal-check", "skill_id": "skill_test", "version": "1"}
+    _validate_cloud_roles(roles)
+    assert all(not role.get("deployed", False) for role in roles["roles"].values())
+
+
+def test_skill_binding_requires_numeric_string_version(bundle):
+    _, roles, _ = bundle
+    roles = deepcopy(roles)
+    roles["status"] = "DEPLOYING"
+    for role in roles["roles"].values():
+        if "deployed" in role:
+            role["deployed"] = False
+    roles["skill"] = {"name": "two-vote-signal-check", "skill_id": "skill_test", "version": 1}
+    with pytest.raises(SpecError, match="numeric string"):
+        _validate_cloud_roles(roles)
+
+
+def test_deployed_roles_require_runtime_ids_and_skill(bundle):
+    _, roles, _ = bundle
+    roles = deepcopy(roles)
+    roles["status"] = "DEPLOYED"
+    roles["schedule_id"] = None
+    for name, role in roles["roles"].items():
+        if name != "advisor":
+            role["deployed"] = True
+    with pytest.raises(SpecError, match="runtime resource IDs"):
+        _validate_cloud_roles(roles)
+
+
+def test_deployed_roles_require_skill_binding(bundle):
+    _, roles, _ = bundle
+    roles = deepcopy(roles)
+    roles["status"] = "DEPLOYED"
+    roles["identity_id"] = "idn_test"
+    roles["vault_id"] = "vault_test"
+    roles["roles"]["researcher"]["vaults"] = {"vault_test": {"enabled": True}}
+    roles["schedule_id"] = "sched_test"
+    roles["skill"] = {"name": "two-vote-signal-check", "skill_id": None, "version": None}
+    for name, role in roles["roles"].items():
+        if name != "advisor":
+            role["deployed"] = True
+    with pytest.raises(SpecError, match="Skill binding"):
+        _validate_cloud_roles(roles)
 
 
 @pytest.mark.parametrize("field,value", [

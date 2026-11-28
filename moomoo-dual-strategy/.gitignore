@@ -16,3 +16,6 @@ __pycache__/
 .pytest_cache/
 !data-cache/regime_extra/
 !data-cache/challenge_public_etfs/
+reports/competition/Moo-Moo-Submission-Final-Package.zip
+reports/competition/dist/
+*.qoder.site

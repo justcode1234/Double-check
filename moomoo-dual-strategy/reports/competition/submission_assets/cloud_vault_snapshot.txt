@@ -1,0 +1,46 @@
+Vault page structural snapshot — post-trading review
+Captured: 2026-11-28T17:45Z (Browser panel hidden; visual screenshot pending)
+URL: https://qoder.com/cloud/secrets/vault_00wvpleg6wz5t5yceluk
+State: Vault moomoo-mcp Active, 0 credentials; Custom Credential dialog prepared with MCP OAuth (Browser Login) and URL https://mcp.moomoo.com/mcp. Authorize button left for the user; no sign-in performed by the agent.
+
+uid=29_1 RootWebArea "Qoder Cloud Agents" focusable focused url="https://qoder.com/cloud/secrets/vault_00wvpleg6wz5t5yceluk"
+  uid=29_2 StaticText "Model deprecation notice: Performance, Qwen3.7-Max, Qwen3.7-Flash, Qwen3.7-Plus, GLM-5.2, MiniMax-M2.7 and MiniMax-M3 will be retired on November 13, 2026. Please switch to alternative models in advance to avoid service disruption."
+  uid=29_3 StaticText "Qoder Cloud Agents 1.0 is here | New users get 300 free Credits after signing in to Qoder Desktop. Integrate your first cloud Agent in 10 minutes."
+  uid=29_4 StaticText "⚡ Qwen3.8-Max,Qwen3.8-Flash is 60% off during off-peak hours (10 PM–8 AM UTC+8). Schedule long-running tasks for off-peak and slash your costs."
+  uid=29_5 link "View details" focusable url="https://docs.qoder.com/product-overview/fast-mode-announcement"
+    uid=29_6 StaticText "View details"
+  uid=29_7 button "Dismiss" focusable invalid="false"
+  uid=29_8 region "Notifications alt+T" focusable live="polite" relevant="additions text"
+  uid=29_9 dialog "Connector Marketplace" focusable
+    uid=29_10 heading "Connector Marketplace" level="2"
+    uid=29_11 StaticText "Custom Credential"
+    uid=29_12 StaticText "Credential"
+    uid=29_13 StaticText "Connect any remote MCP server via Browser OAuth or Static Bearer token"
+    uid=29_14 StaticText "Credential Type"
+    uid=29_15 tablist focusable orientation="horizontal"
+      uid=29_16 tab "MCP OAuth (Browser Login)" focusable invalid="false" selectable selected
+      uid=29_17 tab "Static Bearer (Access Token)" focusable invalid="false" selectable
+    uid=29_18 StaticText "MCP Server URL"
+    uid=29_19 textbox "MCP Server URL" editable="plaintext" focusable focused invalid="false" settable value="https://mcp.moomoo.com/mcp"
+    uid=29_20 StaticText "Opens a new tab in your browser to sign in with the provider; the token is saved and refreshed automatically."
+    uid=29_21 button "OAuth client credentials (Optional)" focusable invalid="false"
+    uid=29_22 button "Cancel" focusable invalid="false"
+    uid=29_23 button "Open New Tab to Authorize ↗" focusable invalid="false"
+    uid=29_24 button "Close" focusable invalid="false"
+
+---
+
+Post-OAuth read-back — post-trading review
+Captured: 2026-11-28T17:54Z (Browser panel hidden; structural snapshot)
+The first authorization state expired; a fresh request was generated with the scope reduced to Market Data only (quote:read quote:write; trade:read, trade:write and accid:* removed). The user signed in and approved it. No credential value was read by the agent.
+
+uid=36_42 main
+  heading "moomoo-mcp" level=1 — Active
+  ID: vault_00wvpleg6wz5t5yceluk
+  Created: Nov 29, 2026, 01:41 AM (+08:00)
+  Credentials: 1
+  Row: Auth "MCP OAuth" | "Auto-refresh" | https://mcp.moomoo.com/mcp | Status "Active" | Created Nov 29, 2026, 01:53 AM (+08:00)
+  Actions: Test Connection / Re-authorize / Update Secret / Archive / Delete
+
+Connection test result (read-only, clicked 2026-11-28T17:54Z):
+  toast: "Connection verified: MCP handshake & auth succeeded"

@@ -1,18 +1,18 @@
 schema: dual-strategy.cloud-roles/v1
 revision: 3
-status: DEPLOYING
+status: DEPLOYED
 mode: forward
 post_trading_review: true
 environment_id: env_00wsa5lz3jkzloiuf9x3
-identity_id: null
-vault_id: null
+identity_id: idn_b6c943aea360a5dd29ac2efa
+vault_id: vault_00wvpleg6wz5t5yceluk
 coordinator_template_id: tmpl_0bc04135c77b7fb26329aee7
 reporter_template_id: tmpl_e7993e4b74ad6b0c2843c5d9
-schedule_id: null
+schedule_id: sched_74fcc62becf3bb792cbd2d67
 skill:
   name: two-vote-signal-check
-  skill_id: null
-  version: null
+  skill_id: skill_00wvoo38qa4n5u027o3z
+  version: "1795887095014422"
 schedule:
   name: Moo-Moo post-trading reporter
   template_role: reporter
@@ -28,10 +28,10 @@ schedule:
     max_concurrent_runs: 1
     timeout_ms: 600000
   sinks: null
-  slack_status: pending_user_app
+  slack_status: skipped_by_user
 roles:
   coordinator:
-    deployed: false
+    deployed: true
     template_id: tmpl_0bc04135c77b7fb26329aee7
     model: auto
     scope: [two_vote]
@@ -57,7 +57,7 @@ roles:
       the same file. Never trade, access accounts, override a rejection or invent
       Cloud outputs. Preserve session and thread IDs in the final report.
   researcher:
-    deployed: false
+    deployed: true
     template_id: tmpl_3633d2553085ffea2fc0b523
     model: qfmodel
     scope: [two_vote]
@@ -71,7 +71,8 @@ roles:
       enabled_tools: []
     mcp_servers:
       - {type: url, name: moomoo, url: "https://mcp.moomoo.com/mcp"}
-    vaults: {}
+    vaults:
+      vault_00wvpleg6wz5t5yceluk: {enabled: true}
     allowed_tools:
       - quote_history_kline
       - quote_cur_kline
@@ -95,7 +96,7 @@ roles:
       Data for SPY/QQQ 17-27 Nov bars. Explain each trade, the driving votes and data
       revisions. Never call account, order, position, funds, crypto or watchlist tools.
   risk_auditor:
-    deployed: false
+    deployed: true
     template_id: tmpl_3b2212e5d265af68a23ee422
     model: qmodel_38max
     scope: [two_vote]
@@ -113,7 +114,7 @@ roles:
       no-leverage cash gate and broker reconciliation. Report drawdown and residual
       long risk. Never approve, resize, trade or access account data.
   reporter:
-    deployed: false
+    deployed: true
     template_id: tmpl_e7993e4b74ad6b0c2843c5d9
     model: fast
     scope: [two_vote]

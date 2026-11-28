@@ -213,7 +213,7 @@ Three read-only Cloud Agent deployments were created on 17 November:
 
 They have no network, Moomoo tools, credentials or trading authority. The verified 17 November evidence shows no Cloud schedule and no Moomoo OAuth Vault. On 27 November, two additional one-time Cloud automations were created for 06:10 UTC: **Moo-Moo Rubric Auditor** (`ca_DQX2IB2YMQTANCHT3UMXWJUMHH`) and **Moo-Moo Evidence Watchdog** (`ca_3ZAAPYHV6L3IV5BB5WAFBDHU5Y`). Both are read-only, use independent Cloud conversations, and have no tools, credentials, files, accounts or trading authority. Their outputs are not exposed to the local agent and are not claimed as completed evidence. Two independent Qoder audits did complete: the Windows/Fox Rubric Auditor at 06:25 UTC and the local Evidence Watchdog at 06:28 UTC. Their reports are [independent_audit_windows.md](moomoo-dual-strategy/reports/competition/submission_assets/independent_audit_windows.md) and [independent_watchdog_local.md](moomoo-dual-strategy/reports/competition/submission_assets/independent_watchdog_local.md). The watchdog’s fixable findings were applied: broker-order IDs and reconciliation proof are now in the trade log/results, and peer/private-path metadata was redacted. Native local automation supplies continuous execution; deterministic Python supplies the safety boundary that an LLM executor cannot override.
 
-**Post-trading Cloud preparation (28 November).** Qoder Cloud Agents plugin 1.3.0 is installed and runtime-ready. A dedicated Forward Environment, `moomoo-post-trading-review` (`env_00wsa5lz3jkzloiuf9x3`), was created and read back. The researcher contract has an explicit Moomoo Market Data-only policy: 107 tools inspected, 9 allowed and 98 denied, including every trading, account, order and crypto tool. The reusable `two-vote-signal-check` skill is installed locally and packaged for Cloud. Vault/OAuth, Forward Identity, evidence-file uploads, Skill upload/pin, the multiagent Session and the Schedule remain pending user console setup; no Cloud Session or Schedule has run and no Cloud output is claimed. Evidence: [cloud_post_trading_discovery.md](moomoo-dual-strategy/reports/competition/submission_assets/cloud_post_trading_discovery.md) and [moomoo_market_data_policy.json](moomoo-dual-strategy/reports/competition/submission_assets/moomoo_market_data_policy.json).
+**Post-trading Cloud preparation (29 November).** Qoder Cloud Agents plugin 1.3.0 is installed and runtime-ready. A dedicated Forward Environment, `moomoo-post-trading-review` (`env_00wsa5lz3jkzloiuf9x3`), was created and read back. Four active Forward Templates now exist: Researcher, Risk Auditor, Reporter and a coordinator with all three child roles plus an optional Advisor. The researcher contract defaults every Moomoo tool to deny and explicitly allows only nine Market Data tools; the full policy records 107 inspected tools, 9 allowed and 98 denied, including every trading, account, order and crypto tool. The reusable `two-vote-signal-check` skill is installed locally and packaged for Cloud. Vault/OAuth, Forward Identity, evidence-file uploads, Skill upload/pin, the multiagent Session and the Schedule remain pending; no Cloud Session or Schedule has run and no Cloud output is claimed. Evidence: [cloud_post_trading_discovery.md](moomoo-dual-strategy/reports/competition/submission_assets/cloud_post_trading_discovery.md) and [moomoo_market_data_policy.json](moomoo-dual-strategy/reports/competition/submission_assets/moomoo_market_data_policy.json).
 
 ### 4.5 Cross-device evidence
 
@@ -257,7 +257,7 @@ A separate replay against Moomoo's current historical bars reproduced **189/264*
 
 ### 5.3 Tests and browser QA
 
-The current full suite on 27 November, including Claude's final short-cash/twin-short changes, reports:
+The post-trading review reran the complete current suite on 29 November 2026 (SGT), including the final Cloud role-contract changes:
 
 - **1,237 passed**
 - **0 skipped**
@@ -265,16 +265,16 @@ The current full suite on 27 November, including Claude's final short-cash/twin-
 - **59 subtests passed**
 - Four pandas deprecation warnings.
 
-The dashboard DOM regression was run with Qoder's bundled Node v24.22.1 runtime through a temporary PATH wrapper; no repository code or test was changed. Manual browser verification of the current competition dashboard also found no console errors, and a fresh screenshot is included in the evidence assets.
+The dashboard DOM regression was run with Qoder's bundled Node v24.22.1 runtime through a temporary PATH wrapper; no repository code or test was changed. Manual browser verification of the current competition dashboard also found no console errors, and a fresh screenshot is included in the evidence assets. The raw current log is [test-results-final.txt](moomoo-dual-strategy/evidence/test-results-final.txt); the older Windows 842-test log is explicitly labeled historical.
 
 ### 5.4 Claim-to-evidence audit
 
-Fifty-one material report/deck claims are mapped in the [claim matrix](moomoo-dual-strategy/reports/competition/submission_assets/claim_evidence_matrix.csv) and [machine-readable summary](moomoo-dual-strategy/reports/competition/submission_assets/claim_evidence_matrix.json): 43 verified directly, one verified manually, one verified historically, two peer-attested, two verified with disclosed gaps, and two unresolved/partial (final session, Cloud orchestration).
+Fifty-three material report/deck claims are mapped in the [claim matrix](moomoo-dual-strategy/reports/competition/submission_assets/claim_evidence_matrix.csv) and [machine-readable summary](moomoo-dual-strategy/reports/competition/submission_assets/claim_evidence_matrix.json): 46 verified directly, one verified manually, one verified historically, two peer-attested, two verified with disclosed gaps, and one partial (Cloud orchestration). The final 27 November session is reconciled and no longer pending. A fresh [independent Windows rubric re-audit](moomoo-dual-strategy/reports/competition/submission_assets/independent_rubric_audit_2026-11-29.md) scored the prior public snapshot 67.0/100 versus 60.0 previously; its documentation-drift finding has since been fixed locally.
 
 ### 5.5 Broker reconciliation
 
-- All **30** broker order IDs match the runner's execution evidence.
-- Every order is terminal: 29 filled, one reconciled cancellation with partial-fill evidence.
+- All **33** broker order IDs match the runner's execution evidence.
+- Every order is terminal: 32 filled, one reconciled cancellation with partial-fill evidence.
 - Broker positions equal sleeve attribution: SPY 13 and QQQ 30.
 - No working orders, unresolved intents, attribution errors, order-error halt or daily lock.
 - Current post-liquidation NAV from Moomoo: $100,393.24; runner's last saved mark: $100,388.05; difference $5.19, well inside the 1% NAV check.
@@ -323,7 +323,7 @@ Open-lot cost basis comes from the runner's identified lots, not Moomoo's cumula
 
 ### 6.3 Trade and decision evidence
 
-- `submission_trade_log.csv`: 30 verified broker fills/cancellations with time, sleeve, symbol, side, quantity, price, reason, rules and audit ID.
+- `submission_trade_log.csv`: 33 verified broker fills/cancellations with time, sleeve, symbol, side, quantity, price, reason, rules and audit ID.
 - `submission_decision_log.csv`: intents, held-long decisions, blocked/skipped steps, errors and reconciliation events.
 - `submission_results.json`: redacted current account, risk, performance and configuration snapshot.
 - `submission_equity.csv`: raw equity/drawdown points behind the charts.

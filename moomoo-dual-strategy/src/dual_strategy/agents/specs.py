@@ -123,10 +123,10 @@ def _validate_cloud_roles(roles: dict) -> None:
     _exact(roles["revision"], 3, "role revision")
     _require(roles["status"] in ("DEPLOYING", "DEPLOYED"), "invalid role deployment status")
     if roles["status"] == "DEPLOYING":
-        _require(all(roles[key] is None for key in ("identity_id", "vault_id", "coordinator_template_id", "reporter_template_id", "schedule_id")),
-                 "deploying role document cannot claim resource IDs")
-        _require(all(not role.get("deployed", False) and role.get("template_id") is None for role in roles["roles"].values()),
-                 "deploying roles cannot claim deployment")
+        _require(all(roles[key] is None for key in ("identity_id", "vault_id", "schedule_id")),
+                 "deploying role document cannot claim runtime resource IDs")
+        _require(all(not role.get("deployed", False) for role in roles["roles"].values()),
+                 "deploying roles cannot claim execution")
     _exact(roles["mode"], "forward", "role mode")
     _exact(roles["post_trading_review"], True, "post-trading label")
     _require(isinstance(roles["environment_id"], str) and roles["environment_id"].startswith("env_"),
@@ -136,6 +136,8 @@ def _validate_cloud_roles(roles: dict) -> None:
     _optional_id(roles["coordinator_template_id"], "tmpl_", "coordinator Template ID")
     _optional_id(roles["reporter_template_id"], "tmpl_", "reporter Template ID")
     _optional_id(roles["schedule_id"], "sched_", "Schedule ID")
+    for key, role_name in (("coordinator_template_id", "coordinator"), ("reporter_template_id", "reporter")):
+        _require(roles[key] == roles["roles"][role_name]["template_id"], f"{key} does not match role Template")
     _exact(roles["skill"], {"name": "two-vote-signal-check", "skill_id": None, "version": None}, "skill binding")
     _exact(roles["schedule"], {
         "name": "Moo-Moo post-trading reporter", "template_role": "reporter",
@@ -174,14 +176,14 @@ def _validate_cloud_roles(roles: dict) -> None:
     agents = multiagent.get("agents")
     _require(isinstance(agents, list) and len(agents) == 4, "invalid multiagent roster")
     for index, (role_name, display_name) in enumerate((("researcher", "Researcher"), ("risk_auditor", "Risk auditor"), ("reporter", "Reporter"))):
-        _exact(agents[index], {"type": "agent", "template_id": None, "name": display_name}, f"multiagent {role_name}")
+        _exact(agents[index], {"type": "agent", "template_id": roles["roles"][role_name]["template_id"], "name": display_name}, f"multiagent {role_name}")
     _exact(agents[3], {"type": "advisor", "model": "auto"}, "multiagent Advisor")
     researcher = roles["roles"]["researcher"]
     _exact(researcher["tools"], [
         {"type": "agent_toolset_20260401", "enabled_tools": ["Read", "Grep"]},
         {"type": "mcp_toolset", "mcp_server_name": "moomoo", "config_mode": "explicit_deny_all_except_allowlist"},
     ], "researcher tools")
-    _exact(researcher["mcp_servers"], [{"type": "http", "name": "moomoo", "url": "https://mcp.moomoo.com/mcp"}],
+    _exact(researcher["mcp_servers"], [{"type": "url", "name": "moomoo", "url": "https://mcp.moomoo.com/mcp"}],
            "researcher MCP server")
     _exact(researcher["vaults"], {}, "researcher Vaults")
     _exact(researcher["allowed_tools"], MARKET_DATA_TOOLS, "Market Data allowlist")

@@ -1,3 +1,5 @@
+HISTORICAL: 18 November 2026 Windows run (842 passed). Not the current submission result.
+Current Linux run: evidence/test-results-final.txt (1,237 passed, 59 subtests).
 ........................................................................ [  8%]
 ........................................................................ [ 17%]
 .............................................................. [ 24%]

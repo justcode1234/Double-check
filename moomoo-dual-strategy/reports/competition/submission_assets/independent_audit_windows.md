@@ -1,5 +1,7 @@
 # Independent Qoder Rubric Audit — Windows/Fox
 
+> **Historical snapshot — superseded.** This read-only audit records the repository and account state at 2026-11-27T06:25:20Z. Its counts, scores and findings are preserved as original evidence and are not current submission results. The final submission uses 33/33 reconciled orders, final NAV $100,393.24, five completed sessions, and the refreshed public repository and package.
+
 **Auditor session:** `6d2430d9-0252-5a11-acd3-56796d7b845a`
 
 **Completed:** 2026-11-27T06:25:20Z

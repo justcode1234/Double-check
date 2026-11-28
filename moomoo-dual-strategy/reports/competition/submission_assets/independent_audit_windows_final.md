@@ -1,5 +1,7 @@
 # Independent Qoder Rubric Follow-Up — Windows/Fox
 
+> **Historical snapshot — superseded.** This audit records the public submission at commit `dbdaa26` on 27 November 2026. Its scores and remaining-gap list are preserved as original evidence, not current status. See [independent_rubric_audit_2026-11-29.md](independent_rubric_audit_2026-11-29.md) for the later re-audit and current remediation record.
+
 **Auditor session:** `6d2430d9-0252-5a11-acd3-56796d7b845a`  
 **Completed:** 2026-11-27T09:43:49Z  
 **Mode:** Strictly read-only public-page, download, repository and handbook verification. No code, config, private-state, broker, order, service or push changes.

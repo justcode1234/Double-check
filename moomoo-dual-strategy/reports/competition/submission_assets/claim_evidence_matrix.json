@@ -1,14 +1,13 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-28T16:27:00Z",
+  "generated_at": "2026-11-28T16:57:00Z",
   "claim_count": 53,
   "status_counts": {
-    "verified": 45,
+    "verified": 46,
     "verified_manual": 1,
     "verified_historical": 1,
     "peer_attested": 2,
     "verified_with_disclosed_gaps": 2,
-    "pending_final_session": 1,
     "partial": 1
   },
   "category_counts": {
@@ -19,7 +18,6 @@
     "Qoder & Cloud Agent usage": 5
   },
   "unresolved": [
-    "C45",
     "C49"
   ],
   "notes": [
@@ -27,13 +25,6 @@
     "Pending/unresolved items are intentionally not marked complete.",
     "C43 is operationally reconciled with two disclosed audit gaps and an unknown restart initiator.",
     "C35 has exact identical-input implementation parity; 75 recorded rows differ only after provider historical-bar revisions."
-  ],
-  "pending_source_updates": [
-    {
-      "file": "COMPETITION.md",
-      "locator": "111-122",
-      "issue": "Post-liquidation live-results snapshot is current; only the 27 Nov regular-close settlement remains pending."
-    }
   ],
   "critical_submission_blockers": [
     {

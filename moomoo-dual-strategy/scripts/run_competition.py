@@ -1,4 +1,4 @@
-"""Competition runner: B3, H, Noise-area, VWAP, ORB and the Two-vote SPY/QQQ sleeve, with a 3.5% account halt.
+"""Competition runner and legacy research commands; active entries are Two-vote SPY/QQQ with a 7% terminal halt.
 
 The TOOL decides, sizes, gates and (only with --execute) sends orders; an agent may launch, monitor or stop it but
 never places or edits orders by hand. Default is PLAN: intents are written to private/competition/plan/outbox and

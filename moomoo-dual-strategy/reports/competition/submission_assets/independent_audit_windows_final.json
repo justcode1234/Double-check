@@ -30,5 +30,7 @@
     "Six user-owned personal/consent form fields",
     "Node-dependent DOM test remains an environment failure"
   ],
-  "full_report": "moomoo-dual-strategy/reports/competition/submission_assets/independent_audit_windows_final.md"
+  "full_report": "moomoo-dual-strategy/reports/competition/submission_assets/independent_audit_windows_final.md",
+  "superseded_by": "moomoo-dual-strategy/reports/competition/submission_assets/independent_rubric_audit_2026-11-29.md",
+  "current_status_note": "Historical snapshot; final session is reconciled and the Node DOM regression now passes."
 }

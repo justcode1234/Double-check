@@ -1,5 +1,7 @@
 # Independent Qoder Rubric Re-Audit — Windows/Fox
 
+> **Historical snapshot — superseded.** This 27 November audit preserves the then-current 51-claim matrix and pre-final-session state. See [independent_rubric_audit_2026-11-29.md](independent_rubric_audit_2026-11-29.md) for the later 53-claim re-audit.
+
 **Auditor session:** `6d2430d9-0252-5a11-acd3-56796d7b845a`
 
 **Completed:** 2026-11-27T06:47:53Z

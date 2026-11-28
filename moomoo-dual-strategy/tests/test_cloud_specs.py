@@ -50,9 +50,12 @@ def test_local_only_contract(bundle):
     assert roles["mode"] == "forward" and roles["post_trading_review"] is True
     assert spec["api_request_ready"] is False
     assert spec["cloud_writes_enabled"] is spec["paper_execution_enabled"] is False
-    assert all(not role.get("deployed", False) and role.get("template_id") is None for role in roles["roles"].values())
-    assert roles["identity_id"] is roles["vault_id"] is roles["coordinator_template_id"] is None
-    assert roles["reporter_template_id"] is roles["schedule_id"] is None
+    assert all(not role.get("deployed", False) for role in roles["roles"].values())
+    assert roles["identity_id"] is roles["vault_id"] is None
+    assert roles["schedule_id"] is None
+    assert roles["coordinator_template_id"] == roles["roles"]["coordinator"]["template_id"]
+    assert roles["reporter_template_id"] == roles["roles"]["reporter"]["template_id"]
+    assert all(agent["template_id"] for agent in roles["roles"]["coordinator"]["multiagent"]["agents"][:3])
     assert roles["roles"]["researcher"]["allowed_tools"] == MARKET_DATA_TOOLS
     assert roles["roles"]["advisor"]["enabled"] is True
     assert all(schedule["enabled"] is False and schedule["timezone"] == "America/New_York"

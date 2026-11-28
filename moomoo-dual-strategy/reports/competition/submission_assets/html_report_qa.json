@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-11-28T05:08:45Z",
+  "checked_at": "2026-11-28T16:56:19Z",
   "report": "moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Report.html",
-  "method": "Local file opened in the in-app browser; HTMLParser link validation; accessibility snapshot; console inspection; mobile and forced-desktop captures. Final package audit extracted the lightweight ZIP and revalidated every packaged local link, README/COMPETITION link, manifest hash and forbidden-name/path leak checks.",
+  "method": "Local file opened in the in-app browser for content, link and console inspection; HTMLParser link validation; Firefox 320px and 1440px visual captures. Final package audit extracts the lightweight ZIP and revalidates every packaged local link, README/COMPETITION link, manifest hash and forbidden-name/path leak checks.",
   "results": {
     "local_links": 20,
     "missing_local_links": 0,
@@ -23,17 +23,16 @@
     "remaining_gap_column_removed": true,
     "self_score_removed": true,
     "mobile": {
-      "viewport": "525x553",
-      "document_scroll_width": 510,
+      "viewport": "320x1000",
       "horizontal_overflow": false,
+      "kpi_layout": "single column",
       "navigation_max_height_px": 260,
-      "main_top_px": 314
+      "evidence": "Firefox visual capture; no clipped KPI cards or page-level horizontal scrollbar"
     },
     "desktop": {
       "capture_width_px": 1440,
-      "main_width_px": 1096,
       "layout": "270px navigation + flexible report column",
-      "note": "Desktop capture used temporary QA-only CSS to force the desktop media layout; the saved HTML retains responsive CSS."
+      "note": "Firefox capture used the saved responsive HTML without QA-only CSS overrides."
     }
   },
   "screenshots": [
@@ -51,7 +50,7 @@
     "external_sha256_matches": true,
     "forbidden_entries": 0,
     "private_path_leaks": 0,
-    "payload_file_count": 489,
+    "payload_file_count": 491,
     "status": "PASS"
   },
   "hosted_variant": {
@@ -66,6 +65,7 @@
       "pdf": "Moo-Moo-Submission-Final.pdf",
       "runnable_package": "Moo-Moo-Runnable-Package.zip",
       "clean_room_test": {
+        "checked_at": "2026-11-28T17:05:24Z",
         "passed": 1237,
         "skipped": 0,
         "failed": 0,

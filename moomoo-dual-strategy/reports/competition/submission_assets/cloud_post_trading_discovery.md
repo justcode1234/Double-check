@@ -1,14 +1,14 @@
 # Cloud Agents post-trading discovery
 
 **Label:** post-trading review
-**Date:** 28 November 2026
+**Date:** 29 November 2026
 **Discovery session ID:** `316eb263-46a9-544a-ac9d-36bbfcaadb60`
 **QCA plugin:** Qoder Cloud Agents 1.3.0
-**Result:** QCA reachable; 80 tools discovered. The initial discovery turn mutated nothing. In the user-approved follow-up, only the Forward Environment `env_00wsa5lz3jkzloiuf9x3` was created and read back. No Session or Schedule has been started, no Moomoo tool has been invoked, and no private data, credential, account ID, file content or Vault value has been accessed.
+**Result:** QCA reachable; 80 tools discovered. The initial discovery turn mutated nothing. In the user-approved follow-up, the Forward Environment `env_00wsa5lz3jkzloiuf9x3` and four read-only Templates were created and read back. No Session or Schedule has been started, no Moomoo tool has been invoked, and no private data, credential, account ID, file content or Vault value has been accessed.
 
 ## Inventory
 
-All bounded Forward listings returned empty results with `has_more: false`:
+Initial bounded Forward listings returned empty results with `has_more: false`; the later Template-creation read-back is recorded below:
 
 | Resource | Count | Consequence |
 |---|---:|---|
@@ -16,7 +16,7 @@ All bounded Forward listings returned empty results with `has_more: false`:
 | Files | 0 | Redacted trade log, decision log, equity CSV and session performance JSON must be uploaded. |
 | Skills | 0 | `two-vote-signal-check` must be uploaded and pinned after Task C. |
 | Environments | 1 | `moomoo-post-trading-review` created at 2026-11-27T18:38:11.936059Z; ID `env_00wsa5lz3jkzloiuf9x3`. MCP access is disabled by default and requires an approved network-policy update. |
-| Templates | 0 | No reusable multiagent/MCP/Skill/Vault configuration exists. |
+| Templates | 4 | Researcher `tmpl_3633d2553085ffea2fc0b523`, Risk Auditor `tmpl_3b2212e5d265af68a23ee422`, Reporter `tmpl_e7993e4b74ad6b0c2843c5d9`, Coordinator `tmpl_0bc04135c77b7fb26329aee7`; all active, none run. |
 | Sessions | 0 | No business `identity_id` is available. |
 | Schedules | 0 | No Identity or approved Slack sink exists. |
 
@@ -35,18 +35,17 @@ The Moomoo MCP exposes 107 tools. The Cloud researcher must use an explicit Mark
 - `create_forward_template` requires `name`, `model`, `environment_id`; supports `mcp_servers`, `vault_ids`, `skills`, File-ID-keyed `files`, and `mcp_toolset`.
 - `create_forward_session` requires `identity_id` and `template_id`; child Session Threads are not declared directly in that schema.
 - `create_forward_schedule` requires `environment_id`, `identity_id`, `initial_events`, `name`, `template_id`; `initial_events` uses string content; `sinks` is Schedule-only.
-- The live `multiagent` field is permissive (`null | boolean | object | array | number | string`) but exposes no nested coordinator/child-agent contract. A configuration must be obtained from the application/backend before a payload is submitted; no shape was guessed.
+- The live `multiagent` field accepts the documented coordinator/child-agent/Advisor object. The coordinator Template was created and read back with all three child Template IDs and the Advisor.
 - A Slack-specific sink payload cannot be confirmed without an application-created approved sink.
 
 ## Missing prerequisites before a runnable multiagent Session
 
 1. User-created Forward Identity and real `identity_id`.
-2. Forward Environment created (`env_00wsa5lz3jkzloiuf9x3`); MCP host access still requires an approved network-policy update.
+2. Approved Cloud network policy for `https://mcp.moomoo.com/mcp`; package managers remain disabled.
 3. `moomoo-mcp` Vault with Moomoo MCP OAuth, Market Data only.
 4. Uploaded redacted evidence files.
 5. Uploaded and pinned `two-vote-signal-check` Skill (Task C).
-6. Application/backend-confirmed multiagent coordinator/child-agent configuration and Advisor support.
-7. Slack app and approved sink, if Slack delivery is requested.
+6. Slack app and approved sink, if Slack delivery is requested.
 
 ## Redacted input hashes
 
@@ -61,7 +60,7 @@ No `/home/`, Windows user path, `account_id`, token, password or credential mark
 
 ## Next mutation gate
 
-The Environment exists, but its default config has `allow_mcp_servers: false`. The live `update_forward_environment` schema permits only `type`, optional `packages` and `setup_script`; it rejects `networking`. Therefore QCA cannot safely enable MCP access. The user must apply the host policy through the Cloud Agents console/backend for `https://mcp.moomoo.com/mcp` while package managers remain disabled. No Template, Agent, Session or Schedule will be created until the Identity, Vault/OAuth, files, Skill and multiagent contract are resolved.
+The Environment exists, but its default config has `allow_mcp_servers: false`. The live `update_forward_environment` schema permits only `type`, optional `packages` and `setup_script`; it rejects `networking`. Therefore QCA cannot safely enable MCP access. The user must apply the host policy through the Cloud Agents console/backend for `https://mcp.moomoo.com/mcp` while package managers remain disabled. Four Templates now exist, but no Session or Schedule will be created until the Identity, Vault/OAuth, files, Skill and network policy are resolved.
 
 The local reference template is now [roles.yaml](../../../src/dual_strategy/agents/roles.yaml) with status `DEPLOYING`, the real Environment ID, separate coordinator/researcher/risk-auditor/reporter/Advisor contracts, and an explicit Market Data-only allowlist plus denied trading/account tool prefixes.
 
@@ -96,4 +95,4 @@ Size: 446,111 bytes; 78 files; one top-level `two-vote-signal-check/` directory;
 SHA-256: `bd74742fc35b3950d78d843b4800d5d3f92619b6bee562518e39f60d8efb7b6b`.
 The ZIP carries repository vote code and config under `repo/moomoo-dual-strategy/`, contains no credentials/private paths, and its extracted script reproduces the expected JSON outside the repo. The independent baseline subagent was rejected by the user and was not retried; deterministic runner parity is the acceptance evidence.
 
-Forward deployment payloads are prepared in `cloud_forward_payloads.json`: researcher, risk auditor, reporter and coordinator Templates, the coordinator Session request and the Asia/Shanghai reporter Schedule. The researcher toolset contains all 107 explicit per-tool policies; resource IDs remain placeholders until the user/Mac setup returns them.
+Forward deployment payloads are prepared in `cloud_forward_payloads.json`: researcher, risk auditor, reporter and coordinator Templates, the coordinator Session request and the Asia/Shanghai reporter Schedule. The four Templates have been created and their real IDs recorded. The researcher MCP toolset defaults to `always_deny` and explicitly allows only the nine approved Market Data tools; the full 107-tool allow/deny audit remains in `moomoo_market_data_policy.json`. File, Vault, Skill, Identity, Session and Schedule IDs remain pending.

@@ -1,10 +1,10 @@
 """Deterministic risk state, sizing and order intents for the competition portfolio. No broker I/O.
 
-State (persisted by `store.py`, never reset by code): initial NAV, high-water NAV, day-start NAV, the account halt
-(3.5% drawdown, permanent until a human clears it), the daily loss lock, the half-size flag, today's order count and
-the sleeve that owns every share. Several sleeves can hold the same ETF (SPY can be held by all five), so ownership is
-tracked per sleeve and must sum to the broker position before any entry is allowed. Only the sleeves listed in
-risk.short_sleeves may hold negative quantities (shorts); shorts are covered by close-only BUYs and never kept overnight.
+State (persisted by `store.py`, never reset by code): initial NAV, high-water NAV, day-start NAV, the terminal halt
+(7% drawdown, permanent until a human clears it), the daily loss lock, the half-size flag, today's order count and
+the sleeve that owns every share. Legacy sleeves remain available for research, but competition entries are Two-vote
+only; ownership is tracked per sleeve and must sum to the broker position before any entry is allowed. Only the sleeves
+listed in risk.short_sleeves may hold negative quantities (shorts); shorts are covered by close-only BUYs and never kept overnight.
 
 Long sales only at a profit (risk.long_sales_only_at_profit, user decision 2026-11-25): no order ever sells a long at a
 loss, whatever asked for it (opposite votes, a scheduled flatten, an H exit, a risk lock or halt, a manual flatten).

@@ -6,8 +6,8 @@ post_trading_review: true
 environment_id: env_00wsa5lz3jkzloiuf9x3
 identity_id: null
 vault_id: null
-coordinator_template_id: null
-reporter_template_id: null
+coordinator_template_id: tmpl_0bc04135c77b7fb26329aee7
+reporter_template_id: tmpl_e7993e4b74ad6b0c2843c5d9
 schedule_id: null
 skill:
   name: two-vote-signal-check
@@ -32,7 +32,7 @@ schedule:
 roles:
   coordinator:
     deployed: false
-    template_id: null
+    template_id: tmpl_0bc04135c77b7fb26329aee7
     model: auto
     scope: [two_vote]
     tools:
@@ -45,9 +45,9 @@ roles:
     multiagent:
       type: coordinator
       agents:
-        - {type: agent, template_id: null, name: Researcher}
-        - {type: agent, template_id: null, name: Risk auditor}
-        - {type: agent, template_id: null, name: Reporter}
+        - {type: agent, template_id: tmpl_3633d2553085ffea2fc0b523, name: Researcher}
+        - {type: agent, template_id: tmpl_3b2212e5d265af68a23ee422, name: Risk auditor}
+        - {type: agent, template_id: tmpl_e7993e4b74ad6b0c2843c5d9, name: Reporter}
         - {type: advisor, model: auto}
     outputs: [cloud_post_trading_review.md]
     instructions: >-
@@ -58,7 +58,7 @@ roles:
       Cloud outputs. Preserve session and thread IDs in the final report.
   researcher:
     deployed: false
-    template_id: null
+    template_id: tmpl_3633d2553085ffea2fc0b523
     model: qfmodel
     scope: [two_vote]
     tools:
@@ -70,7 +70,7 @@ roles:
     managed_tool_config:
       enabled_tools: []
     mcp_servers:
-      - {type: http, name: moomoo, url: "https://mcp.moomoo.com/mcp"}
+      - {type: url, name: moomoo, url: "https://mcp.moomoo.com/mcp"}
     vaults: {}
     allowed_tools:
       - quote_history_kline
@@ -96,7 +96,7 @@ roles:
       revisions. Never call account, order, position, funds, crypto or watchlist tools.
   risk_auditor:
     deployed: false
-    template_id: null
+    template_id: tmpl_3b2212e5d265af68a23ee422
     model: qmodel_38max
     scope: [two_vote]
     tools:
@@ -114,7 +114,7 @@ roles:
       long risk. Never approve, resize, trade or access account data.
   reporter:
     deployed: false
-    template_id: null
+    template_id: tmpl_e7993e4b74ad6b0c2843c5d9
     model: fast
     scope: [two_vote]
     tools:

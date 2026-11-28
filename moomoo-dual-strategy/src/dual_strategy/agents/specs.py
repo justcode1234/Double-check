@@ -20,19 +20,22 @@ ROLES_PATH = "src/dual_strategy/agents/roles.yaml"
 PIN_PATHS = ("config/orb.yaml", "config/noise_area.yaml", "config/risk.yaml", ROLES_PATH)
 START, END = date(2026, 11, 17), date(2026, 11, 28)
 SESSIONS = [f"2026-11-{d}" for d in (17, 18, 19, 20, 23, 24, 25, 27)]
-BOTH = ["orb", "noise_area"]
-# Scope, deterministic/local authority, allowed outputs, maximum exposure effect.
-ROLE_CONTRACTS = {
-    "coordinator": (BOTH, "orchestration_only", ["dispatch_spec", "status_summary"], "none"),
-    "researcher": (BOTH, "read_only", ["data_quality_report", "setup_explanation"], "none"),
-    "signal_a": (["orb"], "dual_strategy.strategies.orb", ["signal_proposal"], "proposal_only"),
-    "signal_b": (["noise_area"], "dual_strategy.strategies.noise_area", ["signal_proposal"], "proposal_only"),
-    "risk_supervisor": (BOTH, "veto_only", ["veto", "risk_explanation"], "veto_only"),
-    "watchdog": (BOTH, "close_only", ["block_entries", "cancel_close_request", "alert"], "close_only"),
-    "auditor": (BOTH, "read_only", ["audit_report", "veto"], "veto_only"),
-    "paper_executor": (BOTH, "disabled_local_boundary", ["blocked_setup"], "none"),
-    "reporter": (BOTH, "read_only", ["daily_report", "comparison_export"], "none"),
+CLOUD_ROLE_NAMES = ["coordinator", "researcher", "risk_auditor", "reporter", "advisor"]
+MARKET_DATA_TOOLS = [
+    "quote_history_kline", "quote_cur_kline", "quote_stock_quote", "quote_market_snapshot",
+    "quote_market_state", "quote_trading_days", "quote_stock_basicinfo", "quote_order_book", "news_search",
+]
+DENIED_TOOL_PREFIXES = ["trading_", "account_", "crypto_account_", "sim_trade_"]
+DENIED_MOOMOO_TOOLS = ["quote_modify_user_security", "quote_user_security", "quote_user_security_group"]
+CLOUD_ROLE_OUTPUTS = {
+    "coordinator": ["cloud_post_trading_review.md"],
+    "researcher": ["researcher_report.md"],
+    "risk_auditor": ["risk_auditor_report.md"],
+    "reporter": ["cloud_post_trading_review.md"],
+    "advisor": [],
 }
+CLOUD_ROLE_MODELS = {"coordinator": "auto", "researcher": "qfmodel", "risk_auditor": "qmodel_38max", "reporter": "fast", "advisor": "auto"}
+BOTH = ["orb", "noise_area"]
 # All timings are local, exchange-guarded preview semantics, not API fields.
 SCHEDULE_CONTRACTS = {
     "research": (["researcher"], BOTH, {"kind": "open_offset", "minutes": -30}),
@@ -104,6 +107,103 @@ def _exact(value, expected, label: str) -> None:
     _require(json.dumps(value, sort_keys=True) == json.dumps(expected, sort_keys=True), f"invalid {label}")
 
 
+def _optional_id(value, prefix, label):
+    _require(value is None or (isinstance(value, str) and value.startswith(prefix) and len(value) > len(prefix)),
+             f"invalid {label}")
+
+
+def _validate_cloud_roles(roles: dict) -> None:
+    expected_fields = [
+        "schema", "revision", "status", "mode", "post_trading_review", "environment_id",
+        "identity_id", "vault_id", "coordinator_template_id", "reporter_template_id", "schedule_id",
+        "skill", "schedule", "roles",
+    ]
+    _exact(set_as_list(roles), sorted(expected_fields), "role document fields")
+    _exact(roles["schema"], "dual-strategy.cloud-roles/v1", "role schema")
+    _exact(roles["revision"], 3, "role revision")
+    _require(roles["status"] in ("DEPLOYING", "DEPLOYED"), "invalid role deployment status")
+    if roles["status"] == "DEPLOYING":
+        _require(all(roles[key] is None for key in ("identity_id", "vault_id", "coordinator_template_id", "reporter_template_id", "schedule_id")),
+                 "deploying role document cannot claim resource IDs")
+        _require(all(not role.get("deployed", False) and role.get("template_id") is None for role in roles["roles"].values()),
+                 "deploying roles cannot claim deployment")
+    _exact(roles["mode"], "forward", "role mode")
+    _exact(roles["post_trading_review"], True, "post-trading label")
+    _require(isinstance(roles["environment_id"], str) and roles["environment_id"].startswith("env_"),
+             "invalid environment ID")
+    _optional_id(roles["identity_id"], "idn_", "identity ID")
+    _optional_id(roles["vault_id"], "vault_", "Vault ID")
+    _optional_id(roles["coordinator_template_id"], "tmpl_", "coordinator Template ID")
+    _optional_id(roles["reporter_template_id"], "tmpl_", "reporter Template ID")
+    _optional_id(roles["schedule_id"], "sched_", "Schedule ID")
+    _exact(roles["skill"], {"name": "two-vote-signal-check", "skill_id": None, "version": None}, "skill binding")
+    _exact(roles["schedule"], {
+        "name": "Moo-Moo post-trading reporter", "template_role": "reporter",
+        "trigger_policy": {"type": "cron", "expression": "0 9 * * *", "timezone": "Asia/Shanghai",
+                           "start_at": "2026-11-28T09:00:00+08:00", "stop_at": "2026-11-30T23:59:00+08:00"},
+        "execution": {"session_mode": "new_session", "max_attempts": 1, "max_concurrent_runs": 1, "timeout_ms": 600000},
+        "sinks": None, "slack_status": "pending_user_app",
+    }, "post-trading schedule")
+    _exact(set_as_list(roles["roles"]), sorted(CLOUD_ROLE_NAMES), "role roster")
+    for name in CLOUD_ROLE_NAMES:
+        if name == "advisor":
+            continue
+        role = roles["roles"][name]
+        _require(isinstance(role, dict), f"invalid role {name}")
+        _require(type(role.get("deployed")) is bool, f"invalid deployed flag: {name}")
+        _optional_id(role.get("template_id"), "tmpl_", f"{name} Template ID")
+        _exact(role.get("model"), CLOUD_ROLE_MODELS[name], f"{name} model")
+        _exact(role.get("scope"), ["two_vote"], f"{name} scope")
+        _exact(role.get("managed_tool_config"), {"enabled_tools": []}, f"{name} managed tools")
+        _exact(role.get("outputs"), CLOUD_ROLE_OUTPUTS[name], f"{name} outputs")
+        _require(isinstance(role.get("instructions"), str) and bool(role["instructions"].strip()),
+                 f"missing instructions: {name}")
+        _require(isinstance(role.get("tools"), list), f"invalid tools: {name}")
+        for tool in role["tools"]:
+            _require(isinstance(tool, dict), f"invalid tool entry: {name}")
+            enabled = tool.get("enabled_tools", [])
+            _require(not any(item in ("Bash", "trading_order_place", "sim_trade_order_place", "*") for item in enabled),
+                     f"unsafe tool allowlist: {name}")
+    _exact(roles["roles"]["coordinator"]["tools"], [{
+        "type": "agent_toolset_20260401", "enabled_tools": ["Read", "Write", "DeliverArtifacts"],
+    }], "coordinator tools")
+    _exact(roles["roles"]["coordinator"]["mcp_servers"], [], "coordinator MCP servers")
+    _exact(roles["roles"]["coordinator"]["vaults"], {}, "coordinator Vaults")
+    multiagent = roles["roles"]["coordinator"].get("multiagent")
+    _require(isinstance(multiagent, dict) and multiagent.get("type") == "coordinator", "invalid multiagent type")
+    agents = multiagent.get("agents")
+    _require(isinstance(agents, list) and len(agents) == 4, "invalid multiagent roster")
+    for index, (role_name, display_name) in enumerate((("researcher", "Researcher"), ("risk_auditor", "Risk auditor"), ("reporter", "Reporter"))):
+        _exact(agents[index], {"type": "agent", "template_id": None, "name": display_name}, f"multiagent {role_name}")
+    _exact(agents[3], {"type": "advisor", "model": "auto"}, "multiagent Advisor")
+    researcher = roles["roles"]["researcher"]
+    _exact(researcher["tools"], [
+        {"type": "agent_toolset_20260401", "enabled_tools": ["Read", "Grep"]},
+        {"type": "mcp_toolset", "mcp_server_name": "moomoo", "config_mode": "explicit_deny_all_except_allowlist"},
+    ], "researcher tools")
+    _exact(researcher["mcp_servers"], [{"type": "http", "name": "moomoo", "url": "https://mcp.moomoo.com/mcp"}],
+           "researcher MCP server")
+    _exact(researcher["vaults"], {}, "researcher Vaults")
+    _exact(researcher["allowed_tools"], MARKET_DATA_TOOLS, "Market Data allowlist")
+    _exact(researcher["denied_tool_prefixes"], DENIED_TOOL_PREFIXES, "denied tool prefixes")
+    _exact(researcher["denied_tools"], DENIED_MOOMOO_TOOLS, "denied Moomoo tools")
+    _exact(researcher["skill"], "two-vote-signal-check", "researcher skill")
+    _require(not any(name.startswith(tuple(DENIED_TOOL_PREFIXES)) for name in MARKET_DATA_TOOLS),
+             "trading/account tool in Market Data allowlist")
+    _exact(roles["roles"]["risk_auditor"]["tools"], [{
+        "type": "agent_toolset_20260401", "enabled_tools": ["Read", "Grep", "Glob"],
+    }], "risk auditor tools")
+    _exact(roles["roles"]["risk_auditor"]["mcp_servers"], [], "risk auditor MCP servers")
+    _exact(roles["roles"]["risk_auditor"]["vaults"], {}, "risk auditor Vaults")
+    _exact(roles["roles"]["reporter"]["tools"], [{
+        "type": "agent_toolset_20260401", "enabled_tools": ["Read", "Write", "DeliverArtifacts"],
+    }], "reporter tools")
+    _exact(roles["roles"]["reporter"]["mcp_servers"], [], "reporter MCP servers")
+    _exact(roles["roles"]["reporter"]["vaults"], {}, "reporter Vaults")
+    _exact(roles["roles"]["advisor"], {"enabled": True, "model": "auto", "tools": [],
+        "instructions": roles["roles"]["advisor"]["instructions"]}, "Advisor")
+
+
 def validate_spec(spec: dict, roles: dict, root: Path = ROOT) -> str:
     """Validate own v1 schema and file-byte pins; success never authorizes a run."""
     _exact(set_as_list(spec), sorted([
@@ -115,7 +215,7 @@ def validate_spec(spec: dict, roles: dict, root: Path = ROOT) -> str:
         "schema": "dual-strategy.local-cloud/v1", "revision": 1, "status": "NOT DEPLOYED",
         "api_request_ready": False, "cloud_writes_enabled": False,
         "paper_execution_enabled": False, "timezone": "America/New_York", "calendar": "XNYS",
-        "roles": {"path": ROLES_PATH, "revision": 1}, "guards": GUARDS,
+        "roles": {"path": ROLES_PATH, "revision": 3}, "guards": GUARDS,
         "window": {"start": START.isoformat(), "end": END.isoformat(), "sessions": SESSIONS,
                    "closed": ["2026-11-26"], "early_closes": {"2026-11-27": "13:00"}},
     }.items():
@@ -127,19 +227,7 @@ def validate_spec(spec: dict, roles: dict, root: Path = ROOT) -> str:
               "initial_virtual_nav": 50000, "state": "BLOCKED_SETUP", "instruments": "US.SPY"},
     }
     _exact(spec["portfolios"], expected_portfolios, "portfolio isolation")
-    _exact(set_as_list(roles), ["revision", "roles", "schema", "status"], "role document fields")
-    _exact(roles["schema"], "dual-strategy.local-roles/v1", "role schema")
-    _exact(roles["revision"], 1, "role revision")
-    _exact(roles["status"], "NOT DEPLOYED", "role deployment status")
-    _exact(set_as_list(roles["roles"]), sorted(ROLE_CONTRACTS), "role roster")
-    for name, (scope, engine, outputs, effect) in ROLE_CONTRACTS.items():
-        role = roles["roles"][name]
-        _require(isinstance(role, dict), f"invalid role {name}")
-        instructions = role.get("instructions")
-        _require(isinstance(instructions, str) and bool(instructions.strip()), f"missing instructions: {name}")
-        _exact(role, {"version": 1, "enabled": False, "cloud_id": None, "tool_allowlist": [],
-                      "scope": scope, "engine": engine, "outputs": outputs,
-                      "exposure_effect": effect, "instructions": instructions}, f"role {name}")
+    _validate_cloud_roles(roles)
     _exact(set_as_list(spec["schedules"]), sorted(SCHEDULE_CONTRACTS), "schedule roster")
     for name, (chain, scope, timing) in SCHEDULE_CONTRACTS.items():
         _exact(spec["schedules"][name], {"revision": 1, "enabled": False, "timezone": "America/New_York",

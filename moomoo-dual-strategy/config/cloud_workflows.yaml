@@ -32,7 +32,7 @@ portfolios:
     instruments: US.SPY
 roles:
   path: src/dual_strategy/agents/roles.yaml
-  revision: 1
+  revision: 3
 guards:
   exchange_calendar_required: true
   half_day_aware: true
@@ -119,4 +119,4 @@ pins:
   config/orb.yaml: 96b5d337cf212351124b5ac43f532a300885d24c1f6c2a11c825d032c548b4c4
   config/noise_area.yaml: e17e13ef7809f851f3a88e722af2cd2acccd11e5d783c9cfeb0042d1cfad6228
   config/risk.yaml: 531d79ab321b620f09220c97016329f520cbc911770b868d07e99df6698511bd
-  src/dual_strategy/agents/roles.yaml: a89a1d3ee58af0d5a0468cb3c59d738eb3168414fcdf696fecec4981cd36ef11
+  src/dual_strategy/agents/roles.yaml: 2013f6a64bba374efdc76b867aa5d97dbaaafb5cdf813a5cc361e7fe83365300

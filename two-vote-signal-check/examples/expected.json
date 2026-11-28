@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "session": "2026-11-27",
+  "slot": 12,
+  "required_votes": 2,
+  "tickers": {
+    "US.SPY": {
+      "buy": 3,
+      "sell": 1,
+      "rules": {
+        "Donchian": 1,
+        "Keltner": 0,
+        "RSI(2)": 0,
+        "MACD": 1,
+        "DMI/ADX": 0,
+        "Stochastic": -1,
+        "Chandelier": 0,
+        "Turtle Soup": 0,
+        "NR7": 0,
+        "Noise-area": 1
+      },
+      "entry_window": true,
+      "signal": 1
+    },
+    "US.QQQ": {
+      "buy": 2,
+      "sell": 3,
+      "rules": {
+        "Donchian": -1,
+        "Keltner": -1,
+        "RSI(2)": 1,
+        "MACD": 0,
+        "DMI/ADX": -1,
+        "Stochastic": 1,
+        "Chandelier": 0,
+        "Turtle Soup": 0,
+        "NR7": 0
+      },
+      "entry_window": true,
+      "signal": 0
+    }
+  }
+}

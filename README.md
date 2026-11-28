@@ -2,7 +2,11 @@
 
 **Competition write-up:** [COMPETITION.md](COMPETITION.md), covering the strategy, risk controls, validation, the exit backtest and live results.
 
-Updated 23 November 2026. Run the H ETF and Two-vote dashboard locally on Linux, Windows, or macOS.
+Built mainly in Qoder Desktop, with other AI assistants used for some changes. Claude Code contributed source changes; the Codex independent-audit folder records an independent review.
+
+Updated 28 November 2026. Post-trading submission package for the retired H ETF and Two-vote dashboard.
+
+**Trading is over.** Do not start the competition runner or re-enable `moomoo-competition-scheduler.timer`. The package is for judging, reproduction and read-only dashboard inspection.
 
 ## Install on a new device
 

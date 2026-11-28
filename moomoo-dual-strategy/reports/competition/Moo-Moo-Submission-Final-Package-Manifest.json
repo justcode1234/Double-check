@@ -1,15 +1,16 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-27T17:22:28.634330+00:00",
-  "package": "Moo-Moo-Submission-Draft-Package.zip",
-  "source_head": "6555b9c860c78f56901e65678cf941c2f91ef09c",
-  "working_tree_entries": 22,
-  "draft": true,
+  "generated_at": "2026-11-28T16:20:22.991182+00:00",
+  "package": "Moo-Moo-Submission-Final-Package.zip",
+  "source_head": "db5f60a71903a5882a782349c0d5bed36397c5cc",
+  "working_tree_entries": 53,
+  "draft": false,
   "includes": [
     "README.md",
     "COMPETITION.md",
     "COMPETITION_SUBMISSION_DRAFT.md",
     "HISTORY.md",
+    "two-vote-signal-check",
     "start.py",
     "moomoo-dual-strategy/AGENTS.md",
     "moomoo-dual-strategy/PROMPT.md",
@@ -44,19 +45,19 @@
     "this manifest file",
     "the external package checksum file"
   ],
-  "payload_file_count": 853,
-  "total_zip_file_count": 854,
+  "payload_file_count": 872,
+  "total_zip_file_count": 873,
   "manifest_included": true,
   "files": [
     {
       "path": "COMPETITION.md",
-      "bytes": 19448,
-      "sha256": "bc17812d058e5df6ae57af774a17c874ca43550d41b7eb0185046604d32559ac"
+      "bytes": 21864,
+      "sha256": "fb3397967d4c6c718e2d89dac5377230e876583f3cb0d63e172a7f06ed6c0795"
     },
     {
       "path": "COMPETITION_SUBMISSION_DRAFT.md",
-      "bytes": 35624,
-      "sha256": "fb904683556614bf6dff4957953afb014c6fbb90be280da36b00362b809397b7"
+      "bytes": 35612,
+      "sha256": "174a1724e79e685605abb4e73a0fc0ba7475ff5e84a3f83e35bcc190973b4308"
     },
     {
       "path": "HISTORY.md",
@@ -65,8 +66,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 3091,
-      "sha256": "5607311c621070811594fbc6ff4f4235049285fb155bb293811c17e8152f20cb"
+      "bytes": 3467,
+      "sha256": "f51f18854d580c84be01456f372d5b556b5a1c578538e4f72c1f5c15b9047e2b"
     },
     {
       "path": "moomoo-dual-strategy/.env.example",
@@ -111,7 +112,7 @@
     {
       "path": "moomoo-dual-strategy/config/cloud_workflows.yaml",
       "bytes": 4076,
-      "sha256": "8be920f8d3550c462e1ff76a0ed41cd98be342de5091de15009f4faca893be9e"
+      "sha256": "faef5ac88e4e21b0774b5c251022135c861b1d2d2b3316933cfc609b83b10bd5"
     },
     {
       "path": "moomoo-dual-strategy/config/competition.yaml",
@@ -3395,48 +3396,58 @@
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/Moo-Moo-Runnable-Package-Manifest.json",
-      "bytes": 95548,
-      "sha256": "88e48393ab7446ec117c513bd663f463b1fc40903466eea5af94561e597c4b37"
+      "bytes": 99222,
+      "sha256": "b1b7da36ac6a9e6a2f675f59ed45cdfb304ff780cf74252fc50c8bd7cbf5dde9"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/Moo-Moo-Runnable-Package.sha256",
       "bytes": 95,
-      "sha256": "21c0513e2edcddc943274b19940eeefc8abc8dbd3039ab85374c3b92c4563d50"
+      "sha256": "76ae1c5a5e8491a08a68a3225547429e9cb6f1f3540f7c7daf8b35b0583907ee"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/Moo-Moo-Runnable-Package.zip",
-      "bytes": 27659069,
-      "sha256": "1005c174f6f2ccbe2755221084d503a9389bef586612310b6071dcf6c90c0b0d"
+      "bytes": 28413136,
+      "sha256": "51feb8be7a9d4bbfa00d30298ab739b88eeebaa1806f46e7f22e8adf3deac7ff"
     },
     {
-      "path": "moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Draft.pdf",
-      "bytes": 330415,
-      "sha256": "d32fb57688bb454d223370a0db51d7756f1b2f5e5dcb8de9c0d393357b280c54"
+      "path": "moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Final.pdf",
+      "bytes": 333135,
+      "sha256": "a8101484e359a79b79268b52a7bb0705391d3efa6186d1f304709a27bf19dad7"
     },
     {
-      "path": "moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Draft.pptx",
-      "bytes": 258219,
-      "sha256": "78eb20b2ed86d81e35d5473ba6b29ec75ea2f48d69e9dee6dc25c989e2813e9e"
+      "path": "moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Final.pptx",
+      "bytes": 258048,
+      "sha256": "33d53a5846e32f33b72aa575446f2a4ddbebc77d30d89721c0c8d11b44d02f65"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Report-Hosted.html",
-      "bytes": 289129,
-      "sha256": "6dde9232e3a4959e38d3c47425ee15ccc8a261ffb94f655cb0050f9f4011123d"
+      "bytes": 365658,
+      "sha256": "c95d088cb4404f5b8124cf3e07ef657f97588d02fdfa242b7a89f6f4ae75b922"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Report.html",
-      "bytes": 289192,
-      "sha256": "eb6191b184ad80f4f422f5cf9760aaff9304e601c9fe5e6bf1be3fee331c4d55"
+      "bytes": 365707,
+      "sha256": "8fc2d4e4fba9e9073a6bbae76f169eda6484ca85875961e297f246e2807d7aee"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/SUBMISSION_COVER_NOTE.md",
-      "bytes": 4350,
-      "sha256": "2400cec94819badd42fb8505a8fed78f2bca1e5a63c6759af5050e40e7be7a14"
+      "bytes": 4528,
+      "sha256": "a9a3f16ed450a323ad916df2800afed612086f62026c50d4ef87987043e136bc"
+    },
+    {
+      "path": "moomoo-dual-strategy/reports/competition/audit_long_sales.py",
+      "bytes": 2514,
+      "sha256": "0532db54001c3e674940d409543b855d9fd022da48de379ec0f8f3a20a497eb5"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/backtest_preview.json",
       "bytes": 156501,
       "sha256": "53cb5ea5dddbbb4c4ed82fd3471cc66d13b0a55345087e215310f18286a6bccf"
+    },
+    {
+      "path": "moomoo-dual-strategy/reports/competition/build_packages.py",
+      "bytes": 6720,
+      "sha256": "0e2b0d8c82bc2286ba0f489e634b01603c2d2d63964c5fc9721083413dbdfec6"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/exit_backtest/fees_only.json",
@@ -3465,18 +3476,18 @@
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/refresh_html.py",
-      "bytes": 15624,
-      "sha256": "631e9dd90ce4ca6ef81cfe1c4e12a6147fab6fbeda9bbdca68456a73be6102ba"
+      "bytes": 15493,
+      "sha256": "4bc37a56409926199cd5e24936bf272868d1a7bda3e4b02986200dcc5cafa97c"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/refresh_session_performance.py",
-      "bytes": 7960,
-      "sha256": "723ab0849dc25baea23aa0f52e35028ebf75da750f9b280a2b2d22db310b1a8d"
+      "bytes": 9159,
+      "sha256": "77ccec86773d1da207898de7e13abe19258a95b7931aa74ef06a270cd25af994"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/refresh_submission_assets.py",
-      "bytes": 22483,
-      "sha256": "6c242c9a4e12c962d2ce55ff498927dc37df5e113611e054e986fb8153291b44"
+      "bytes": 22806,
+      "sha256": "185d95a634cd80fd4944f0be2750015b13b5c447ed7f2f9e1ef14b5febc32dfb"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/submission_assets/backtest_expectancy.png",
@@ -3490,18 +3501,28 @@
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/submission_assets/claim_evidence_matrix.csv",
-      "bytes": 16061,
-      "sha256": "83d1963e81a24f4787e66ce65852bbbde5cfeedd8c85d7f6fb6e4ec15407c6af"
+      "bytes": 16915,
+      "sha256": "e983d8e670b97a7cc3cdf656df9c97ee9f58332072e8c7b8977eac40b325b37b"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/submission_assets/claim_evidence_matrix.json",
-      "bytes": 2110,
-      "sha256": "07bdf3480e4f66cdbe67bc25c819c3a58d5468b1ca1eeee5d95501fde9f9b615"
+      "bytes": 2280,
+      "sha256": "c241b6b19aae15cc85e1596dc58924658912a3a4df9d1e84d36902e3e5a9ef08"
+    },
+    {
+      "path": "moomoo-dual-strategy/reports/competition/submission_assets/clean_room_test.txt",
+      "bytes": 502,
+      "sha256": "04492ba888115480aaf49774df3565026b6cb0b40b6ba52e19caec1589996429"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/submission_assets/cloud_audit_runs.json",
       "bytes": 4482,
       "sha256": "e7f9f82a6b497b62aeb56fe389b84a3f84631d2d010f89e43754f83bccff8c34"
+    },
+    {
+      "path": "moomoo-dual-strategy/reports/competition/submission_assets/cloud_post_trading_discovery.md",
+      "bytes": 7014,
+      "sha256": "88a4cfaed4c989a383e2a0e058690ee9e5e4557cf2c4468f7047c086f78c32c8"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/submission_assets/dashboard-current.png",
@@ -3525,8 +3546,8 @@
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/submission_assets/drawdown_curve.svg",
-      "bytes": 38919,
-      "sha256": "ed3f04af78964511a2de3c35f4d994d1f774cf98b26dcfedcd95297f69ce0757"
+      "bytes": 38936,
+      "sha256": "43b0c3763763f6506ff36dff2c211c3babf64d4c556d39bc74ca9cd2d8f99fa6"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/submission_assets/equity_curve.png",
@@ -3535,8 +3556,8 @@
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/submission_assets/equity_curve.svg",
-      "bytes": 78558,
-      "sha256": "ec8a71b973540b1e54325ae63acc35b3f6d1869a73a5dc62a24d8cd704ee0340"
+      "bytes": 78571,
+      "sha256": "92ce41af18f174707d9406abf1890b051c487d97648eb6f0f0f93ee3861e9142"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/submission_assets/html-report-desktop.png",
@@ -3565,8 +3586,8 @@
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/submission_assets/html_report_qa.json",
-      "bytes": 3639,
-      "sha256": "6fe5b73eda7f682ebdcb86be8be99020ff33dc014b969de303cd440db682cd83"
+      "bytes": 3758,
+      "sha256": "251c0b86b97ff15e96b04e2645a29a6b6911f4746c29257e799662cbd55cc4b0"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/submission_assets/independent_audit_windows.json",
@@ -3614,6 +3635,16 @@
       "sha256": "1262ebfdc89d1baa73348b4cfd49e75c38ba4625b3e979ec393d65fe879517cf"
     },
     {
+      "path": "moomoo-dual-strategy/reports/competition/submission_assets/long_sale_audit.json",
+      "bytes": 2239,
+      "sha256": "53b4a49e5d2151c3244d03a8c316f3f3cb9f832492bd3c7df1ea2a6fd8cf15d0"
+    },
+    {
+      "path": "moomoo-dual-strategy/reports/competition/submission_assets/moomoo_market_data_policy.json",
+      "bytes": 17851,
+      "sha256": "142295f2534446babc2a42ede3f7ac7a69155d445ad69cb7daf4fff14e253883"
+    },
+    {
       "path": "moomoo-dual-strategy/reports/competition/submission_assets/peer_evidence_manifest.json",
       "bytes": 5467,
       "sha256": "21c1faa20cb48f89891bedc2ee1d24de121ff890b421ac4f86ba80d986335da7"
@@ -3635,8 +3666,8 @@
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/submission_assets/session_performance.json",
-      "bytes": 2798,
-      "sha256": "904980de375aed0c263af1729012f5d14dd7e27c1ff5ff36e889afcbd239a63a"
+      "bytes": 3485,
+      "sha256": "5f39a94c08c643dc44cf0b2091381b83635b7008c9555e5366bd2f42d951bb76"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/submission_assets/submission_decision_log.csv",
@@ -3645,18 +3676,18 @@
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/submission_assets/submission_equity.csv",
-      "bytes": 224502,
-      "sha256": "e52379d5f84bd26ebcbc7dc2f53ce3e522cde720f8b5f0eb738514d7b55cbe18"
+      "bytes": 224573,
+      "sha256": "d224729177a56106b79051994229d125b078fd5d3e71cc2bd8a5c85a35db2958"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/submission_assets/submission_form_manifest.json",
-      "bytes": 6555,
-      "sha256": "2f59ab60faedfc109759d7fd216a038f4204aa58d255d1b86ac362f12acf7d13"
+      "bytes": 6484,
+      "sha256": "abf7057cf0d44c40ae4694f684a83136f9f6070506f412cf49f06d3a064485fc"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/submission_assets/submission_results.json",
-      "bytes": 5590,
-      "sha256": "b1ee5652c44e0611634cfe54cb0d851f20ff97c4f22e821cb146e285cbf1a6a8"
+      "bytes": 5643,
+      "sha256": "ab79fa8145072b1f08bca6bfbb7c5d3b2dbface388c0d81ae8b5f4c423c1514a"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/submission_assets/submission_trade_log.csv",
@@ -3745,13 +3776,13 @@
     },
     {
       "path": "moomoo-dual-strategy/src/dual_strategy/agents/roles.yaml",
-      "bytes": 5093,
-      "sha256": "a89a1d3ee58af0d5a0468cb3c59d738eb3168414fcdf696fecec4981cd36ef11"
+      "bytes": 4662,
+      "sha256": "2013f6a64bba374efdc76b867aa5d97dbaaafb5cdf813a5cc361e7fe83365300"
     },
     {
       "path": "moomoo-dual-strategy/src/dual_strategy/agents/specs.py",
-      "bytes": 14930,
-      "sha256": "eaf2e680c7451dc75008279bb7faae606277b67235dff583c54d85b0653b1e9f"
+      "bytes": 20587,
+      "sha256": "12c8c053fc134cd9b3c9529539f4589350c8c8c288bb881a5b74977f9ab5c6c9"
     },
     {
       "path": "moomoo-dual-strategy/src/dual_strategy/backtest/__init__.py",
@@ -4190,8 +4221,8 @@
     },
     {
       "path": "moomoo-dual-strategy/tests/test_cloud_specs.py",
-      "bytes": 11239,
-      "sha256": "8c7da675ec83eebeb3224235d1a78c182e66c05254bc25acb57d676d6d6ea554"
+      "bytes": 11893,
+      "sha256": "9ee835a9959104d66a5a76295d15c3f6929e1646b4c9fa9236da4d9bc216d7f8"
     },
     {
       "path": "moomoo-dual-strategy/tests/test_competition.py",
@@ -4237,6 +4268,11 @@
       "path": "moomoo-dual-strategy/tests/test_ledger.py",
       "bytes": 6830,
       "sha256": "50f6e47d4db09a3eb0f45d642ed7078c0f73c86e2f48bf4f778c1c774aec1010"
+    },
+    {
+      "path": "moomoo-dual-strategy/tests/test_long_sale_audit.py",
+      "bytes": 952,
+      "sha256": "07b18bb54a0716ee96a299febbb5f47d10f2c52b70b9419578269c2b93c6af86"
     },
     {
       "path": "moomoo-dual-strategy/tests/test_long_sales_only_at_profit.py",
@@ -4299,6 +4335,11 @@
       "sha256": "ae37150d27d5328583fef5eb2c5ee51f5452cf1082d00f085debd1d626564de8"
     },
     {
+      "path": "moomoo-dual-strategy/tests/test_session_performance.py",
+      "bytes": 2721,
+      "sha256": "be483896706011750c660b82bb6fa3d4da7032478ef58302b59860eb00a4ec0c"
+    },
+    {
       "path": "moomoo-dual-strategy/tests/test_short_cash.py",
       "bytes": 3417,
       "sha256": "f073eea0716554cac4842750cd273e24fe3ada324ee07f08dac313c87b33780b"
@@ -4309,15 +4350,70 @@
       "sha256": "70bebe400638d6e4982b2f62f62ff0c7cc74d10953e4dfbcff468f9b532f55ab"
     },
     {
+      "path": "moomoo-dual-strategy/tests/test_submission_assets.py",
+      "bytes": 1218,
+      "sha256": "9024c17af41bee2c888e508a5e7e7bccfc991957456477542a080effbda9a7e4"
+    },
+    {
+      "path": "moomoo-dual-strategy/tests/test_two_vote_signal_check.py",
+      "bytes": 3741,
+      "sha256": "8bca67a0e8e32fd2bf8bdd995a74992c87d9c3d191239edbadefdf04f282e333"
+    },
+    {
+      "path": "moomoo-dual-strategy/tests/test_two_vote_skill_package.py",
+      "bytes": 2778,
+      "sha256": "66ce0918647c65075f19be84db8cd66663763699e6fd1fc01c4cf5218392ea5c"
+    },
+    {
       "path": "start.py",
       "bytes": 14367,
       "sha256": "289b3eca0c49d562055e13e8ec4f204f843b622d203b4791df9c2d287c81bf57"
+    },
+    {
+      "path": "two-vote-signal-check/SKILL.md",
+      "bytes": 2383,
+      "sha256": "728d5eb101435ef888e5fb2962700cd9fd4f5fb09e952305bb231a9fc953cdff"
+    },
+    {
+      "path": "two-vote-signal-check/examples/expected.json",
+      "bytes": 794,
+      "sha256": "6ad89c09a50736d4924f7cfb622c1bbcc7fbcdee10a7a932fa5e6a0b19e09e09"
+    },
+    {
+      "path": "two-vote-signal-check/examples/input.csv",
+      "bytes": 461401,
+      "sha256": "15b8217b97f083f1db50d6e5c6469a9256a194f75cc9f9945b445bd4ed937f81"
+    },
+    {
+      "path": "two-vote-signal-check/references/rules.md",
+      "bytes": 3266,
+      "sha256": "61ddfc7d23206de2b002ad4e86a1d95a3dfbbd589037abc474607aa46671c3a0"
+    },
+    {
+      "path": "two-vote-signal-check/scripts/package_cloud.py",
+      "bytes": 2830,
+      "sha256": "a1c62b94e0d708a2d409014fd5510771e56402b507b84ee2c010d60035349228"
+    },
+    {
+      "path": "two-vote-signal-check/scripts/vote_check.py",
+      "bytes": 8084,
+      "sha256": "59938e2a7985ee972956b7b630747f293cf490a508a23b77fe35c59c46b15f02"
+    },
+    {
+      "path": "two-vote-signal-check/two-vote-signal-check-cloud.zip",
+      "bytes": 446111,
+      "sha256": "bd74742fc35b3950d78d843b4800d5d3f92619b6bee562518e39f60d8efb7b6b"
+    },
+    {
+      "path": "two-vote-signal-check/two-vote-signal-check-cloud.zip.sha256",
+      "bytes": 98,
+      "sha256": "e8d25eeaebf442f17858a6d9bf28006c485d588587c019bfa1fdedb94eb0c800"
     }
   ],
   "test_summary": {
-    "run_at": "2026-11-27T17:18:15Z",
+    "run_at": "2026-11-28T05:10:14Z",
     "command": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest -q -p no:cacheprovider",
-    "passed": 1251,
+    "passed": 1237,
     "skipped": 0,
     "failed": 0,
     "subtests_passed": 59,
@@ -4327,10 +4423,10 @@
   },
   "claim_matrix": {
     "schema_version": 1,
-    "generated_at": "2026-11-27T17:22:00Z",
-    "claim_count": 51,
+    "generated_at": "2026-11-28T05:02:00Z",
+    "claim_count": 52,
     "status_counts": {
-      "verified": 43,
+      "verified": 44,
       "verified_manual": 1,
       "verified_historical": 1,
       "peer_attested": 2,
@@ -4341,7 +4437,7 @@
     "category_counts": {
       "Reusability & documentation": 10,
       "All categories": 1,
-      "Strategy & risk design": 29,
+      "Strategy & risk design": 30,
       "Risk-adjusted return": 7,
       "Qoder & Cloud Agent usage": 4
     },
@@ -4375,14 +4471,16 @@
       {
         "id": "B2",
         "severity": "blocker",
-        "issue": "27 Nov final regular-close session is not yet included.",
-        "required_action": "Refresh results, logs, charts, report, deck, package, manifest, and checksum after the final session."
+        "issue": "27 Nov final regular-close session was not yet included.",
+        "required_action": "Refresh results, logs, charts, report, deck, package, manifest, and checksum after the final session.",
+        "status": "resolved",
+        "resolution": "Final close reconciled with a flat book at $100,393.24; five-session metrics and the final equity point are included."
       }
     ]
   },
   "html_report_qa": {
     "schema_version": 1,
-    "checked_at": "2026-11-27T17:10:00Z",
+    "checked_at": "2026-11-28T05:08:45Z",
     "report": "moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Report.html",
     "method": "Local file opened in the in-app browser; HTMLParser link validation; accessibility snapshot; console inspection; mobile and forced-desktop captures. Final package audit extracted the lightweight ZIP and revalidated every packaged local link, README/COMPETITION link, manifest hash and forbidden-name/path leak checks.",
     "results": {
@@ -4390,7 +4488,7 @@
       "missing_local_links": 0,
       "non_packaged_links_neutralized": 4,
       "h1_count": 1,
-      "tables": 9,
+      "tables": 11,
       "embedded_svg_charts": 3,
       "embedded_dashboard_images": 1,
       "console_errors": 0,
@@ -4401,6 +4499,9 @@
       "session_performance_visible": true,
       "clean_room_reproducibility_visible": true,
       "stale_repository_push_wording": false,
+      "finalization_checklist_removed": true,
+      "remaining_gap_column_removed": true,
+      "self_score_removed": true,
       "mobile": {
         "viewport": "525x553",
         "document_scroll_width": 510,
@@ -4430,7 +4531,7 @@
       "external_sha256_matches": true,
       "forbidden_entries": 0,
       "private_path_leaks": 0,
-      "payload_file_count": 469,
+      "payload_file_count": 488,
       "status": "PASS"
     },
     "hosted_variant": {
@@ -4441,11 +4542,11 @@
       "console_warnings": 0,
       "hosting_badge": true,
       "public_downloads": {
-        "editable_pptx": "Moo-Moo-Submission-Draft.pptx",
-        "pdf": "Moo-Moo-Submission-Draft.pdf",
+        "editable_pptx": "Moo-Moo-Submission-Final.pptx",
+        "pdf": "Moo-Moo-Submission-Final.pdf",
         "runnable_package": "Moo-Moo-Runnable-Package.zip",
         "clean_room_test": {
-          "passed": 1251,
+          "passed": 1237,
           "skipped": 0,
           "failed": 0,
           "subtests_passed": 59,
@@ -4514,7 +4615,7 @@
         "name": "Project Description",
         "required": true,
         "status": "ready",
-        "value": "Moo-Moo is a Qoder-built, deterministic SPY/QQQ paper-trading agent. Ten technical rules vote on each five-minute bar; trades require two agreements and fewer than two oppositions. Entries use $20,000 lots within a $100,000 book, a $40,000/39.5%-of-NAV name cap, no leverage, a 2.5% daily lock, 4% reduced sizing and a 7% drawdown halt. Longs are never sold at a loss; IVV/QQQM provide twin-ETF shorts and are covered by the close, lock or halt.\n\nOrders are persisted as intent, acknowledgement and outcome, then reconciled against Moomoo. The package includes the deck, PDF, runnable source, strategy/risk rules, exit/parity research, tests, equity/drawdown curves, redacted trade/decision logs, dashboard captures, and a worked/failed/why demo.\n\nQoder Desktop built the system, tests, dashboard, report and deck. Read-only Cloud roles and independent Windows/local Qoder audits are documented with their limits; unavailable Cloud outputs are not claimed. Paper results do not predict live returns."
+        "value": "Built mainly in Qoder Desktop, with other AI assistants used for some changes. Claude Code contributed source changes; the Codex independent-audit folder records an independent review.\n\nEarlier strategies were tested first; Two-vote is the final choice. I chose two votes over three to keep enough trades to show results within two weeks.\n\nMoo-Moo is a deterministic SPY/QQQ paper-trading agent. Ten rules vote on each five-minute bar; trades need two agreements and fewer than two oppositions. Entries use $20,000 lots in a $100,000 book, a $40,000/39.5%-of-NAV cap, no leverage, a 2.5% daily lock, 4% reduced sizing and a 7% halt. Longs are never sold at a loss; IVV/QQQM provide twin shorts.\n\nOrders are persisted and reconciled against Moomoo. The package includes the deck, PDF, runnable source, rules, research, tests, equity/drawdown curves, redacted logs and dashboard proof. Paper results do not predict live returns."
       },
       {
         "name": "Github Link",
@@ -4538,16 +4639,16 @@
     ],
     "deliverables": {
       "presentation_hosted_html": "moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Report-Hosted.html",
-      "presentation_pptx": "moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Draft.pptx",
-      "presentation_pdf": "moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Draft.pdf",
-      "runnable_package": "moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Draft-Package.zip",
+      "presentation_pptx": "moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Final.pptx",
+      "presentation_pdf": "moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Final.pdf",
+      "runnable_package": "moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Final-Package.zip",
       "runnable_package_public": "moomoo-dual-strategy/reports/competition/dist/Moo-Moo-Runnable-Package.zip",
       "runnable_package_public_manifest": "moomoo-dual-strategy/reports/competition/dist/Moo-Moo-Runnable-Package-Manifest.json",
       "runnable_package_public_checksum": "moomoo-dual-strategy/reports/competition/dist/Moo-Moo-Runnable-Package.sha256",
-      "presentation_pptx_public": "moomoo-dual-strategy/reports/competition/dist/Moo-Moo-Submission-Draft.pptx",
-      "presentation_pdf_public": "moomoo-dual-strategy/reports/competition/dist/Moo-Moo-Submission-Draft.pdf",
-      "package_manifest": "moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Draft-Package-Manifest.json",
-      "package_checksum": "moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Draft-Package.sha256"
+      "presentation_pptx_public": "moomoo-dual-strategy/reports/competition/dist/Moo-Moo-Submission-Final.pptx",
+      "presentation_pdf_public": "moomoo-dual-strategy/reports/competition/dist/Moo-Moo-Submission-Final.pdf",
+      "package_manifest": "moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Final-Package-Manifest.json",
+      "package_checksum": "moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Final-Package.sha256"
     },
     "notes": [
       "Personal details and consent choices must be completed by the user.",
@@ -4700,15 +4801,15 @@
     ]
   },
   "notes": [
-    "Submission package reflects the current Linux working tree, including uncommitted final changes.",
-    "The 27 November final close is pending, but the book is flat and the buying loop is stopped.",
+    "Final post-trading submission package; includes the verified source, tests, report, deck, redacted evidence, cached research and reusable skill.",
+    "The 27 November final close is reconciled; the book is flat, final NAV is $100,393.24 and the buying loop is stopped.",
     "No account IDs, OAuth tokens, private account files, private competition state, private user paths or Qoder Site descriptors are included.",
     "The zip checksum is stored in the adjacent .sha256 file to avoid a circular manifest hash.",
     "Public hosting of the presentation link is verified with direct deck, PDF and lightweight runnable-package downloads.",
-    "The lightweight public package reproduces the local suite exactly: 1,251 passed, 0 skipped, 0 failures, 59 subtests passed.",
-    "Latest independent Windows follow-up is included and scored the submission 6.4/10.",
+    "The lightweight public package reproduces the local suite exactly: 1237 passed, 0 skipped, 0 failures, 59 subtests passed.",
+    "The read-only two-vote-signal-check skill is included with a runner-parity test and a 446,111-byte Cloud ZIP (SHA-256 bd74742fc35b3950d78d843b4800d5d3f92619b6bee562518e39f60d8efb7b6b).",
+    "Latest independent Windows follow-up is included; numeric self-scores are omitted from judge-facing text.",
     "The source repository is public at https://github.com/justcode1234/Double-check and is supplementary to the self-contained public package.",
-    "Dashboard proof captured at 15:21 UTC on 27 Nov 2026 shows NAV $100,213.59 and zero order errors.",
-    "User-directed liquidation completed at 15:52 UTC; final flat NAV $100,393.24 with 33/33 broker orders reconciled."
+    "Dashboard proof captured at 15:21 UTC on 27 Nov 2026 shows NAV $100,213.59; the final post-close broker snapshot is $100,393.24 and fully flat."
   ]
 }

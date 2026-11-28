@@ -5,6 +5,8 @@ Moomoo × Qoder paper-trading challenge write-up · competition paper account, $
 ## Summary
 
 - **What runs:** an intraday **Two-vote** strategy on SPY and QQQ, on a $100,000 sizing book. The multi-day **H ETF** dip-buying sleeve was retired on 26 November and its $20,000 moved to Two-vote. Older sleeves (B3, Noise-area, VWAP, ORB) are exit-only.
+
+Earlier strategies were tested first; Two-vote is the final choice. I chose two agreeing rules rather than three because three votes would have cut trade frequency too much to show convincing results within the two-week competition.
 - **Edge hypothesis:** when two or more distinct, well-known technical rules agree on a 5-minute bar, short-term direction is more likely to persist than when any single rule fires. Ten rules vote (Noise-area is SPY-only), and a trade needs at least two to agree with fewer than two disagreeing. The indicators are correlated, so the threshold is a consensus filter rather than ten independent alpha sources.
 - **How it is controlled:** every number is in [config/competition.yaml](moomoo-dual-strategy/config/competition.yaml), and every decision is deterministic Python. Risk limits sit inside the official 40% single-name rule. Every order is reconciled against Moomoo before the next one. From 25 November, **a long position is never sold at a loss**: it is sold only when its own entry lot nets a profit after fees, and otherwise it is kept, overnight if needed. Shorts can still be covered at a loss.
 - **What we learned:** a 5.9-year replay shows the signal is **regime-dependent**. It loses after conservative costs in 2021–2024 and is profitable in the recent volatile regime. The best exit across every period was to **let winners run** (exit only on a 2+ opposite vote or the 15:55 ET close). That rule is live from 25 November.
@@ -75,9 +77,13 @@ Retired by user decision on 26 November: it found no entry on 23–25 November, 
 - Pause them if the halt fires.
 - Pause them if independently recomputed votes stop matching the runner's.
 
+Why longs are never sold at a loss, and why that risk is bounded. The halt, the daily lock and the scheduled flatten cover every short and sell every profitable long, but a long lot below its entry price is held until it can be sold at a profit. This is a deliberate trade-off the operator chose on 25 November, after loss-making exits: it rules out realized losses on long lots, at the cost of keeping open (unrealized) loss risk. That risk is bounded by construction. (1) Only two unleveraged broad index ETFs, SPY and QQQ, are traded. (2) Each name is capped at the lower of $40,000 and 39.5% of live NAV, and gross exposure can never exceed NAV. (3) Once the lock or halt fires, no new entries are allowed, so a losing long is never added to or averaged down. (4) Shorts are always covered at the close, lock or halt, so the only risk left open is existing long lots. In the worst case, with both names at the cap, a 10% fall in both ETFs costs about 7.9% of NAV (2 × 39.5% × 10%). The account stays fully marked to market, so that loss appears in NAV and drawdown. During the live window, the largest open loss on a lot was −$87.81 (QQQ, 25 November), and every long lot sold since the rule took effect sold at a profit. Limitation: this is not a stop-loss. In a prolonged decline the loss is unrealized but real, and the halt stops new risk; it does not remove existing long risk.
+
+The [long-sale audit](moomoo-dual-strategy/reports/competition/submission_assets/long_sale_audit.json) confirms all six filled Two-vote long sales from 25–27 November netted more than $0 after fees; the smallest net was $73.11.
+
 ## 3. Validation
 
-**Tests.** The current suite reports **1,251 passed, 0 skipped, 0 failures and 59 subtests passed** using Qoder's bundled Node v24.22.1 runtime for the dashboard DOM regression. Four pandas deprecation warnings remain. Tests run with `.venv/bin/python -m pytest` when Node is available on PATH.
+**Tests.** The current suite reports **1,237 passed, 0 skipped, 0 failures and 59 subtests passed** using Qoder's bundled Node v24.22.1 runtime for the dashboard DOM regression. Four pandas deprecation warnings remain. Tests run with `.venv/bin/python -m pytest` when Node is available on PATH.
 
 **Independent signal check.** All 10 rules were re-implemented separately, without importing the strategy's signal code. On identical Moomoo input bars, the independent implementation matched the live signal code on **264/264 bar-symbol checks** and **2,508/2,508 rule checks** with zero implementation mismatches. A replay against Moomoo's current historical bars reproduced 189/264 recorded live rows; the other 75 differ because the provider revised historical bars after the sessions. The row-level evidence and replay script are in [submission_assets/independent_live_vote_audit.csv](moomoo-dual-strategy/reports/competition/submission_assets/independent_live_vote_audit.csv), [submission_assets/independent_live_vote_audit.json](moomoo-dual-strategy/reports/competition/submission_assets/independent_live_vote_audit.json), and [reports/competition/independent_live_vote_audit.py](moomoo-dual-strategy/reports/competition/independent_live_vote_audit.py).
 
@@ -110,7 +116,7 @@ What it shows:
 
 ## 4. Live paper results (snapshot)
 
-Post-liquidation broker-reconciled snapshot at **16:00 UTC on 27 November 2026**, near submission preparation. The user directed a full liquidation: QQQ closed on vote exits and SPY was sold through the deterministic flatten command; the buying loop is stopped. The account is positive by **$393.24 (+0.3932%)** and the book is flat. The 13:00 ET regular-market close is still pending, but there are no positions or working orders.
+Post-close broker-reconciled snapshot at **18:00 UTC on 27 November 2026**. The user directed a full liquidation: QQQ closed on vote exits and SPY was sold through the deterministic flatten command; the buying loop is stopped. The account is positive by **$393.24 (+0.3932%)** and the book is flat. The 13:00 ET regular-market close is reconciled; because the book was already flat, settlement did not change NAV.
 
 | Measure | Value |
 |---|---|
@@ -135,6 +141,8 @@ Notable sessions:
   - That loss prompted the exit backtest above.
 - **27 Nov:** Two-vote closed both QQQ lots on vote exits, then the user directed a full liquidation. The deterministic flatten command sold SPY 13 at $725.466; the buying loop was stopped and the profit-only guard restored. The book ended flat at **$100,393.24 (+$393.24)** with 33/33 broker orders reconciled.
 
+Five completed session returns are −0.0333%, +0.1388%, −0.0996%, −0.0559% and +0.4436%. The final five-session annualized Sharpe is **+5.60**, versus **−1.90** over the prior four sessions; total return is **+0.3932%** and return divided by maximum observed drawdown (−1.5754%) is **0.25**. Most of the 27 November gain came from lots held over Thanksgiving. Five sessions are not statistically meaningful, so these figures are descriptive rather than an established edge.
+
 ## 5. Architecture and agents
 
 ```text
@@ -146,7 +154,7 @@ systemd timer (60 s) ─▶ scheduler (09:00–09:25 ET window, read-only prefli
 dashboard service (read-only) ─▶ http://127.0.0.1:8876  votes · positions · trades · signal tracker · risk · audit
 ```
 
-- **Qoder Desktop** built the original project and the competition dashboard on this machine.
+- Built mainly in Qoder Desktop, with other AI assistants used for some changes. Claude Code contributed source changes; the Codex independent-audit folder records an independent review.
 - **Qoder Cloud Agents:** read-only reporter, auditor and watchdog agents are deployed in an isolated environment with no network, no MCP servers and no trading tools. One manual reporter run is verified, and the IDs and output are in [evidence/cloud-reporter-run.json](moomoo-dual-strategy/evidence/cloud-reporter-run.json). Two additional one-time automations were created on 27 November; their task creation is confirmed, but their outputs are not exposed to the local agent and are not claimed as completed evidence. Independent Windows and local Qoder audits did complete. Cloud agents cannot place orders by design. All order decisions stay in deterministic local code, and an agent may only explain or veto.
 
 ## 6. Reproduce
@@ -156,7 +164,7 @@ unzip Moo-Moo-Runnable-Package.zip -d Moo-Moo
 cd Moo-Moo
 python3 start.py                                   # builds the venv, opens the dashboard
 cd moomoo-dual-strategy
-.venv/bin/python -m pytest                         # 1,251 passed; 0 failures; 59 subtests passed
+.venv/bin/python -m pytest                         # 1,237 passed; 0 failures; 59 subtests passed
 PYTHONPATH=src .venv/bin/python scripts/competition_exit_backtest.py /tmp/exit_backtest.json
 PYTHONPATH=src .venv/bin/python scripts/competition_vote_replay.py   # two-vote replay on cached bars
 ```

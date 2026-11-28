@@ -44,7 +44,7 @@
       "name": "Project Description",
       "required": true,
       "status": "ready",
-      "value": "Moo-Moo is a Qoder-built, deterministic SPY/QQQ paper-trading agent. Ten technical rules vote on each five-minute bar; trades require two agreements and fewer than two oppositions. Entries use $20,000 lots within a $100,000 book, a $40,000/39.5%-of-NAV name cap, no leverage, a 2.5% daily lock, 4% reduced sizing and a 7% drawdown halt. Longs are never sold at a loss; IVV/QQQM provide twin-ETF shorts and are covered by the close, lock or halt.\n\nOrders are persisted as intent, acknowledgement and outcome, then reconciled against Moomoo. The package includes the deck, PDF, runnable source, strategy/risk rules, exit/parity research, tests, equity/drawdown curves, redacted trade/decision logs, dashboard captures, and a worked/failed/why demo.\n\nQoder Desktop built the system, tests, dashboard, report and deck. Read-only Cloud roles and independent Windows/local Qoder audits are documented with their limits; unavailable Cloud outputs are not claimed. Paper results do not predict live returns."
+      "value": "Built mainly in Qoder Desktop, with other AI assistants used for some changes. Claude Code contributed source changes; the Codex independent-audit folder records an independent review.\n\nEarlier strategies were tested first; Two-vote is the final choice. I chose two votes over three to keep enough trades to show results within two weeks.\n\nMoo-Moo is a deterministic SPY/QQQ paper-trading agent. Ten rules vote on each five-minute bar; trades need two agreements and fewer than two oppositions. Entries use $20,000 lots in a $100,000 book, a $40,000/39.5%-of-NAV cap, no leverage, a 2.5% daily lock, 4% reduced sizing and a 7% halt. Longs are never sold at a loss; IVV/QQQM provide twin shorts.\n\nOrders are persisted and reconciled against Moomoo. The package includes the deck, PDF, runnable source, rules, research, tests, equity/drawdown curves, redacted logs and dashboard proof. Paper results do not predict live returns."
     },
     {
       "name": "Github Link",
@@ -68,16 +68,16 @@
   ],
   "deliverables": {
     "presentation_hosted_html": "moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Report-Hosted.html",
-    "presentation_pptx": "moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Draft.pptx",
-    "presentation_pdf": "moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Draft.pdf",
-    "runnable_package": "moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Draft-Package.zip",
+    "presentation_pptx": "moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Final.pptx",
+    "presentation_pdf": "moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Final.pdf",
+    "runnable_package": "moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Final-Package.zip",
     "runnable_package_public": "moomoo-dual-strategy/reports/competition/dist/Moo-Moo-Runnable-Package.zip",
     "runnable_package_public_manifest": "moomoo-dual-strategy/reports/competition/dist/Moo-Moo-Runnable-Package-Manifest.json",
     "runnable_package_public_checksum": "moomoo-dual-strategy/reports/competition/dist/Moo-Moo-Runnable-Package.sha256",
-    "presentation_pptx_public": "moomoo-dual-strategy/reports/competition/dist/Moo-Moo-Submission-Draft.pptx",
-    "presentation_pdf_public": "moomoo-dual-strategy/reports/competition/dist/Moo-Moo-Submission-Draft.pdf",
-    "package_manifest": "moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Draft-Package-Manifest.json",
-    "package_checksum": "moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Draft-Package.sha256"
+    "presentation_pptx_public": "moomoo-dual-strategy/reports/competition/dist/Moo-Moo-Submission-Final.pptx",
+    "presentation_pdf_public": "moomoo-dual-strategy/reports/competition/dist/Moo-Moo-Submission-Final.pdf",
+    "package_manifest": "moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Final-Package-Manifest.json",
+    "package_checksum": "moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Final-Package.sha256"
   },
   "notes": [
     "Personal details and consent choices must be completed by the user.",

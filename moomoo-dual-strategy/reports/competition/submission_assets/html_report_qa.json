@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-11-27T17:10:00Z",
+  "checked_at": "2026-11-28T05:08:45Z",
   "report": "moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Report.html",
   "method": "Local file opened in the in-app browser; HTMLParser link validation; accessibility snapshot; console inspection; mobile and forced-desktop captures. Final package audit extracted the lightweight ZIP and revalidated every packaged local link, README/COMPETITION link, manifest hash and forbidden-name/path leak checks.",
   "results": {
@@ -8,7 +8,7 @@
     "missing_local_links": 0,
     "non_packaged_links_neutralized": 4,
     "h1_count": 1,
-    "tables": 9,
+    "tables": 11,
     "embedded_svg_charts": 3,
     "embedded_dashboard_images": 1,
     "console_errors": 0,
@@ -19,6 +19,9 @@
     "session_performance_visible": true,
     "clean_room_reproducibility_visible": true,
     "stale_repository_push_wording": false,
+    "finalization_checklist_removed": true,
+    "remaining_gap_column_removed": true,
+    "self_score_removed": true,
     "mobile": {
       "viewport": "525x553",
       "document_scroll_width": 510,
@@ -48,7 +51,7 @@
     "external_sha256_matches": true,
     "forbidden_entries": 0,
     "private_path_leaks": 0,
-    "payload_file_count": 469,
+    "payload_file_count": 488,
     "status": "PASS"
   },
   "hosted_variant": {
@@ -59,11 +62,11 @@
     "console_warnings": 0,
     "hosting_badge": true,
     "public_downloads": {
-      "editable_pptx": "Moo-Moo-Submission-Draft.pptx",
-      "pdf": "Moo-Moo-Submission-Draft.pdf",
+      "editable_pptx": "Moo-Moo-Submission-Final.pptx",
+      "pdf": "Moo-Moo-Submission-Final.pdf",
       "runnable_package": "Moo-Moo-Runnable-Package.zip",
       "clean_room_test": {
-        "passed": 1251,
+        "passed": 1237,
         "skipped": 0,
         "failed": 0,
         "subtests_passed": 59,

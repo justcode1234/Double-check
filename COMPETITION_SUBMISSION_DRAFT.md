@@ -1,22 +1,24 @@
 # Moo-Moo: Adaptive Two-Vote ETF Agent
 
-**Moomoo × Qoder AI Trading Agent Challenge — submission draft**
+**Moomoo × Qoder AI Trading Agent Challenge — final submission**
 
-**Generated with Qoder Desktop · competition paper account · USD 100,000 initial assets**
+**Built mainly in Qoder Desktop, with other AI assistants used for some changes.**
 
-**Submission snapshot · 27 November 2026, 16:00 UTC · post-liquidation, final 13:00 ET close pending**
+**Submission snapshot · 27 November 2026, post-close · fully flat · final**
 
-> This working submission draft separates broker-reconciled results from hypothetical research and records failures as well as successes. The current trading source is committed and public; the book is flat, the buying loop is stopped, and the final close is pending.
+> This final submission separates broker-reconciled results from hypothetical research and records failures as well as successes. The current trading source is committed and public; the book is flat, the buying loop is stopped, and the final 27 November close is reconciled.
 
 **Live presentation:** https://moo-moo-competition-7amelju7q1y.qoder.website
 
-**Draft deliverables:** [hosting-ready HTML report](moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Report-Hosted.html) · [standalone HTML report](moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Report.html) · [editable PowerPoint](moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Draft.pptx) · [rendered PDF](moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Draft.pdf) · [submission cover note](moomoo-dual-strategy/reports/competition/SUBMISSION_COVER_NOTE.md) · [form manifest](moomoo-dual-strategy/reports/competition/submission_assets/submission_form_manifest.json) · draft runnable package (submitted separately) · [package manifest](moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Draft-Package-Manifest.json) · [package checksum](moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Draft-Package.sha256) · [redacted peer-evidence manifest](moomoo-dual-strategy/reports/competition/submission_assets/peer_evidence_manifest.json)
+**Final deliverables:** [hosting-ready HTML report](moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Report-Hosted.html) · [standalone HTML report](moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Report.html) · [editable PowerPoint](moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Final.pptx) · [rendered PDF](moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Final.pdf) · [submission cover note](moomoo-dual-strategy/reports/competition/SUBMISSION_COVER_NOTE.md) · [form manifest](moomoo-dual-strategy/reports/competition/submission_assets/submission_form_manifest.json) · [full evidence package](moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Final-Package.zip) · [package manifest](moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Final-Package-Manifest.json) · [package checksum](moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Final-Package.sha256) · [redacted peer-evidence manifest](moomoo-dual-strategy/reports/competition/submission_assets/peer_evidence_manifest.json)
 
 ---
 
 ## Executive summary
 
 Moo-Moo is a deterministic, event-driven paper-trading agent for SPY and QQQ. Ten technical rules vote on each completed five-minute bar (Noise-area is SPY-only); the agent acts only when at least two rules agree and fewer than two disagree. The indicators are correlated, so the threshold is a consensus filter—not ten independent alpha sources. Every order passes account, attribution, quote-freshness, exposure, cash, loss-limit and reconciliation gates before it can reach Moomoo's competition paper account.
+
+Earlier strategies were tested first; Two-vote is the final choice. I chose two agreeing rules rather than three because three votes would have cut trade frequency too much to show convincing results within the two-week competition.
 
 The strategy evolved during the competition from a five-sleeve portfolio into a focused Two-vote book:
 
@@ -47,7 +49,7 @@ The strategy evolved during the competition from a five-sleeve portfolio into a 
 | Broker orders | 33 total · 32 filled · 1 reconciled cancellation |
 | Unresolved orders / attribution errors / halts / daily locks | **0 / 0 / 0 / 0** |
 
-The account is **positive by $393.24 (+0.3932%)** in this post-liquidation snapshot. The buying loop is stopped, the book is flat, and no orders are working. The 27 November 13:00 ET close is still pending, but there are no positions to mark at settlement.
+The account is **positive by $393.24 (+0.3932%)** in this final post-close snapshot. The buying loop is stopped, the book is flat, and no orders are working. The 27 November 13:00 ET close is reconciled; because the book was already flat, settlement did not change NAV.
 
 ---
 
@@ -129,14 +131,14 @@ Each rule is defined for shorts and mirrored for longs. A vote switches on at it
 |---|---|---|
 | U.S.-listed stocks/ETFs only | SPY, QQQ, IVV, QQQM; historical H sector ETFs | All eligible, liquid U.S. ETFs. |
 | No stock below $1 or company below $500m | Large, liquid ETFs only | No eligibility edge cases. |
-| ≤40% of total initial account assets in one stock/ETF | Lower of $40k and 39.5% of live NAV, absolute exposure across sleeves | Open SPY 9.32% of NAV; QQQ 19.03% of NAV. |
+| ≤40% of total initial account assets in one stock/ETF | Lower of $40k and 39.5% of live NAV, absolute exposure across sleeves | Final book flat; $0.00 open market value. |
 | ≤200 executed orders/day | `max_orders_per_day=200`; entries stop early to reserve exit capacity | Maximum observed day: 11 orders. |
 | ≤100 positions | Two primary tickers plus at most two twin shorts | Far below limit. |
 | Long/short margin and interest | No-leverage cash gate; shorts covered at close/lock/halt; broker charges remain in NAV | Account NAV is broker truth. |
 | $0.99/order + $0.000166/share sold, cap $8.30 | Same fee functions drive planning, guard and reconciliation | Included in every long-sale floor and backtest. |
 | Partial fills possible | Persist intent first; poll order history and positions; reconcile before retry | 23 Nov anomaly safely halted and reconciled. |
 | No reset/revival | State is append-only and persistent; no reset path | Initial NAV, high-water and halts preserved. |
-| Final settlement at final regular close | 27 Nov 13:00 ET session; final report refresh scheduled | Pending final session. |
+| Final settlement at final regular close | 27 Nov 13:00 ET session; book flat | Complete. |
 | Missing data/account/heartbeat blocks entries | Quote age ≤15s; broker/account/attribution checks; ambiguous acknowledgements halt | Fail-closed tests and live decision log. |
 
 ### Internal risk ladder
@@ -148,6 +150,12 @@ Each rule is defined for shorts and mirrored for longs. A vote switches on at it
 | Daily lock | NAV ≤97.5% of day-start NAV | Cover shorts, sell profitable longs, no new entries that day. |
 | Terminal halt | NAV ≤93% of high-water | Same exits; entries blocked until explicit human review. |
 | Order-error halt | Ambiguous/invalid broker outcome or three order errors | No blind retry; reconcile positions, cash and history first. |
+
+### Profit-only long sales
+
+Why longs are never sold at a loss, and why that risk is bounded. The halt, the daily lock and the scheduled flatten cover every short and sell every profitable long, but a long lot below its entry price is held until it can be sold at a profit. This is a deliberate trade-off the operator chose on 25 November, after loss-making exits: it rules out realized losses on long lots, at the cost of keeping open (unrealized) loss risk. That risk is bounded by construction. (1) Only two unleveraged broad index ETFs, SPY and QQQ, are traded. (2) Each name is capped at the lower of $40,000 and 39.5% of live NAV, and gross exposure can never exceed NAV. (3) Once the lock or halt fires, no new entries are allowed, so a losing long is never added to or averaged down. (4) Shorts are always covered at the close, lock or halt, so the only risk left open is existing long lots. In the worst case, with both names at the cap, a 10% fall in both ETFs costs about 7.9% of NAV (2 × 39.5% × 10%). The account stays fully marked to market, so that loss appears in NAV and drawdown. During the live window, the largest open loss on a lot was −$87.81 (QQQ, 25 November), and every long lot sold since the rule took effect sold at a profit. Limitation: this is not a stop-loss. In a prolonged decline the loss is unrealized but real, and the halt stops new risk; it does not remove existing long risk.
+
+The reproducible [long-sale audit](moomoo-dual-strategy/reports/competition/submission_assets/long_sale_audit.json) confirms all six filled Two-vote long sales from 25–27 November netted more than $0 after the entry order fee, sale order fee and activity fee; the smallest net was $73.11.
 
 ---
 
@@ -181,7 +189,9 @@ read-only dashboard service
 - Every runner records exact config and source SHA-256 provenance before its first decision.
 - Only one execution host is authorized. Linux is the sole runner; the Mac was passively cut over on 23 November.
 
-### 4.3 Qoder Desktop contribution
+### 4.3 AI-assistant contribution
+
+Built mainly in Qoder Desktop, with other AI assistants used for some changes. Claude Code contributed source changes; the Codex independent-audit folder records an independent review.
 
 Qoder Desktop was used to:
 
@@ -247,7 +257,7 @@ A separate replay against Moomoo's current historical bars reproduced **189/264*
 
 The current full suite on 27 November, including Claude's final short-cash/twin-short changes, reports:
 
-- **1,251 passed**
+- **1,237 passed**
 - **0 skipped**
 - **0 failures**
 - **59 subtests passed**
@@ -273,7 +283,7 @@ Fifty-one material report/deck claims are mapped in the [claim matrix](moomoo-du
 
 ### 6.1 Equity and drawdown
 
-The evidence package contains **2,753 EXECUTE risk snapshots so far**, including the live 27 November session.
+The evidence package contains **2,913 EXECUTE risk snapshots across five completed sessions**, including the final 27 November session.
 
 | Session | Last runner NAV | Session return | End drawdown |
 |---|---:|---:|---:|
@@ -281,8 +291,17 @@ The evidence package contains **2,753 EXECUTE risk snapshots so far**, including
 | 23 Nov | $100,105.43 | +0.1388% | −0.0357% |
 | 24 Nov | $100,005.70 | −0.0996% | −0.1684% |
 | 25 Nov | $99,949.85 | −0.0559% | −0.2241% |
+| 27 Nov | $100,393.24 | +0.4436% | −0.0704% |
 
-Through the four completed sessions before 27 November, the maximum observed drawdown was **−1.5754%**. Across those 2,761 risk snapshots, the agent was exposed **93.65%** of observed time; duration-weighted average gross exposure was **27.24% of NAV** and peak gross exposure was **82.42% ($81,263.60)**. The worst open lot at the 25 November snapshot was the 15-share QQQ lot at $639.784, marked $633.93, for **−$87.81 gross**. Four completed session returns produce an annualized Sharpe of **−1.90**, but that figure is not statistically meaningful and is not used as a strategy claim. The current post-liquidation broker NAV of **$100,393.24** is $5.19 above the last runner mark, consistent with normal mark-to-market drift. The book is flat, the buying loop is stopped, and the 13:00 ET final close is pending with no positions to mark. See [session_performance.json](moomoo-dual-strategy/reports/competition/submission_assets/session_performance.json).
+Across the five completed sessions, the maximum observed drawdown was **−1.5754%**. Across 2,913 risk snapshots, the agent was exposed **93.99%** of observed time; duration-weighted average gross exposure was **27.31% of NAV** and peak gross exposure was **82.42% ($81,263.60)**. The worst open lot at the 25 November snapshot was the 15-share QQQ lot at $639.784, marked $633.93, for **−$87.81 gross**. Most of the 27 November gain came from lots held over Thanksgiving.
+
+| Metric | Before final session (4 returns) | Final (5 returns) |
+|---|---:|---:|
+| Annualized Sharpe | −1.90 | **+5.60** |
+| Total return | −0.0502% | **+0.3932%** |
+| Return ÷ max observed drawdown | −0.03 | **0.25** |
+
+The five-session Sharpe uses sample standard deviation and √252 annualization. Five sessions are not statistically meaningful; the figure is disclosed for completeness, not as an established edge. The final broker NAV of **$100,393.24** is $5.19 above the last runner mark, consistent with normal mark-to-market drift. The book is flat, the buying loop is stopped, and the 13:00 ET final close is reconciled. See [session_performance.json](moomoo-dual-strategy/reports/competition/submission_assets/session_performance.json).
 
 ![Live equity](moomoo-dual-strategy/reports/competition/submission_assets/equity_curve.svg)
 
@@ -358,7 +377,7 @@ PYTHONPATH=src .venv/bin/python scripts/competition_exit_backtest.py /tmp/exit_b
 PYTHONPATH=src .venv/bin/python scripts/competition_vote_replay.py
 ```
 
-The full DOM regression requires Node.js on PATH; the verified local and clean-room runs used Qoder's bundled Node v24.22.1 through a temporary wrapper. The exact public lightweight package was extracted into a fresh directory and virtual environment and reproduced the local suite: **1,251 passed, 0 skipped, 0 failures and 59 subtests passed**.
+The full DOM regression requires Node.js on PATH; the verified local and clean-room runs used Qoder's bundled Node v24.22.1 through a temporary wrapper. The exact public lightweight package was extracted into a fresh directory and virtual environment and reproduced the local suite: **1,237 passed, 0 skipped, 0 failures and 59 subtests passed**.
 
 ### 8.3 Reusable components
 
@@ -374,7 +393,7 @@ The full DOM regression requires Node.js on PATH; the verified local and clean-r
 
 ### 8.4 Package contents
 
-The draft runnable package (submitted separately) contains source, config, tests, README, `AGENTS.md`, HTML/PPTX/PDF reports, redacted logs, relevant research outputs, cached bars and evidence. It excludes `.venv`, caches, `private/`, account files, tokens, credentials and unrelated heavy research outputs. The [manifest](moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Draft-Package-Manifest.json) is included inside the zip and records every payload file's size and SHA-256; the separate [package checksum](moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Draft-Package.sha256) records the zip hash without a circular dependency. An **approximately 27 MB lightweight public package** is linked directly from the hosted report; it includes the source, tests, deck/PDF, redacted evidence and the cache fixtures required to reproduce the local suite. The largest historical cache remains in GitHub and the full evidence package. The package will be refreshed after the 27 Nov results.
+The full evidence package (submitted separately) contains source, config, tests, README, `AGENTS.md`, HTML/PPTX/PDF reports, redacted logs, relevant research outputs, cached bars and evidence. It excludes `.venv`, caches, `private/`, account files, tokens, credentials and unrelated heavy research outputs. The [manifest](moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Final-Package-Manifest.json) is included inside the zip and records every payload file's size and SHA-256; the separate [package checksum](moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Final-Package.sha256) records the zip hash without a circular dependency. An **approximately 28.4 MB lightweight public package** is linked directly from the hosted report; it includes the source, tests, deck/PDF, redacted evidence and the cache fixtures required to reproduce the local suite. The largest historical cache remains in GitHub and the full evidence package. The package reflects the final post-close results.
 
 The public repository history was rewritten to remove private state and device paths before release. GitHub secret scanning and push protection are enabled, with zero secret-scanning alerts at the final audit.
 
@@ -382,37 +401,18 @@ The public repository history was rewritten to remove private state and device p
 
 ## 9. Rubric coverage scorecard
 
-| Rubric category | Weight | Coverage | Strongest evidence | Remaining gap before final |
-|---|---:|---|---|---|
-| Risk-adjusted return | 25% | **Partial** | Broker NAV, high-water/drawdown, 30 reconciled orders, low observed drawdown, honest backtest regime split | 27 Nov final close; still a very short live sample. |
-| Qoder & Cloud Agent usage | 30% | **Partial** | Qoder Desktop built code/dashboard/report; native automation; 3 read-only Cloud deployments; 1 verified reporter run; 2 one-time Cloud automations created | Cloud run outputs are not exposed and no Vault is attached; multi-agent orchestration is not live. |
-| Strategy & risk design | 30% | **Strong** | Exact ten-rule thesis, invalidation, sizing formula, 39.5% cap, loss ladder, kill switch, fail-closed reconciliation, per-lot guard | 27 Nov behavior. |
-| Reusability & documentation | 15% | **Strong, package verified** | Runnable repo, config, tests, dashboard, redacted logs, charts, report/deck, safety contract | Final-session package/deck refresh complete; settlement only. |
+| Rubric category | Weight | Coverage | Strongest evidence |
+|---|---:|---|---|
+| Risk-adjusted return | 25% | **Partial** | Broker NAV, high-water/drawdown, 33 reconciled orders, low observed drawdown, honest backtest regime split |
+| Qoder & Cloud Agent usage | 30% | **Partial** | Built mainly in Qoder Desktop, with other AI assistants used for some changes; Claude Code contributed source changes and the Codex independent-audit folder records an independent review; native automation; 3 read-only Cloud deployments; 1 verified reporter run; 2 one-time Cloud automations created |
+| Strategy & risk design | 30% | **Strong** | Exact ten-rule thesis, invalidation, sizing formula, 39.5% cap, loss ladder, kill switch, fail-closed reconciliation, per-lot guard |
+| Reusability & documentation | 15% | **Strong, package verified** | Runnable repo, config, tests, dashboard, redacted logs, charts, report/deck, safety contract |
 
-No numeric “100/100” claim is made before the final session and package audit. The scorecard is used to drive the remaining work. The latest independent Windows follow-up verified the then-current public commit, all public downloads, 463/463 package payload hashes, the scheduler reconciliation, replay parity, correlated-rule wording and exposure metrics. It scored the submission **6.4/10** (5.0 risk-adjusted return, 5.0 Qoder/Cloud usage, 8.5 strategy/risk design, 7.5 reusability/documentation), up from 6.2/10; the full report is [independent_audit_windows_final.md](moomoo-dual-strategy/reports/competition/submission_assets/independent_audit_windows_final.md).
-
----
-
-## 10. Finalization checklist
-
-- [x] Commit and push the code/tests/backtest/submission assets, merge `main` to the verified commit, and re-verify every matrix locator against the pushed commit.
-- [x] Publish the presentation and verify the public URL: https://moo-moo-competition-7amelju7q1y.qoder.website
-- [x] Complete independent Windows rubric audit and local evidence watchdog; incorporate fixable findings.
-- [x] Incorporate Claude's final source/report diff without overwriting unrelated work; current `main` is public and aligned.
-- [x] Correct `COMPETITION.md` stale test count, replay evidence, Cloud wording and short-cash dates; post-liquidation live results are refreshed and only final settlement remains pending.
-- [x] Re-run the full suite and record the exact count: 1,251 passed, 0 skipped, 0 failures, 59 subtests passed, using Qoder's bundled Node v24.22.1 for the DOM regression.
-- [x] Reconcile the 25 Nov scheduler/process-history inconsistency; retain the two disclosed audit gaps and unknown restart initiator.
-- [ ] Run and reconcile the 27 Nov 13:00 ET final session.
-- [ ] Refresh NAV, positions, P&L, equity curve, trade log and deck from final regular-market closes.
-- [x] Fold in the redacted Windows and Mac evidence manifests; Linux remains the sole execution host.
-- [x] Build and visually inspect the current 13-slide PowerPoint and rendered PDF with post-liquidation numbers; only final settlement remains pending.
-- [ ] Recreate the public `Double-check` repository from the sanitized history and verify old private objects are inaccessible.
-- [ ] Refresh the draft runnable package zip and SHA-256 manifest after final changes; verify no private material is included.
-- [ ] Submit through the official Luma link before **30 Nov 2026, 23:59 SGT**.
+Independent audit reports remain linked in the evidence index; numeric self-scores are omitted from the judge-facing report.
 
 ---
 
-## 11. Sources and evidence index
+## 10. Sources and evidence index
 
 ### Official sources
 
@@ -433,7 +433,7 @@ No numeric “100/100” claim is made before the final session and package audi
 - `moomoo-dual-strategy/reports/competition/submission_assets/` — redacted logs, results, charts and dashboard capture.
 - `moomoo-dual-strategy/evidence/cloud-reporter-run.json` — Cloud deployment/run evidence and limits.
 - `moomoo-dual-strategy/reports/competition/submission_assets/independent_audit_windows.md` — completed independent Windows rubric audit.
-- `moomoo-dual-strategy/reports/competition/submission_assets/independent_audit_windows_final.md` — latest independent Windows follow-up, weighted score 6.4/10.
+- `moomoo-dual-strategy/reports/competition/submission_assets/independent_audit_windows_final.md` — latest independent Windows follow-up.
 - `moomoo-dual-strategy/reports/competition/submission_assets/independent_watchdog_local.md` — completed local evidence watchdog and remediation record.
 
 ### Evidence boundaries

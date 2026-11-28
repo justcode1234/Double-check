@@ -100,7 +100,7 @@
     "Paper fills do not predict live returns.",
     "Independent rule implementation matches live signal code on 264 identical-input checks; current Moomoo historical bars reproduce 189/264 recorded rows, with 75 provider-revision differences disclosed in independent_live_vote_audit.json.",
     "Two one-time Cloud automations were created on 27 Nov; task creation is confirmed, but execution outputs are not exposed to the Linux or Windows agent and are not claimed as completed evidence.",
-    "The 27 November half-day final session is not yet included.",
+    "The 27 November half-day final session is included; the book was flat and final broker NAV remained $100,393.24.",
     "Final settlement will use regular-market closing prices."
   ],
   "position_cost_method": "Identified entry-lot cost basis from the runner ledger; Moomoo cumulative position cost/profit fields are not used when dashboard lot basis is available.",
@@ -112,9 +112,9 @@
     "implied_fees_and_other_cash_flows_usd": -32.85
   },
   "test_summary": {
-    "run_at": "2026-11-27T17:18:15Z",
+    "run_at": "2026-11-28T05:10:14Z",
     "command": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest -q -p no:cacheprovider",
-    "passed": 1251,
+    "passed": 1237,
     "skipped": 0,
     "failed": 0,
     "subtests_passed": 59,

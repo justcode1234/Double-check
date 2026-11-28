@@ -1,0 +1,80 @@
+{
+  "since": "2026-11-25",
+  "sale_count": 6,
+  "all_profitable": true,
+  "sales": [
+    {
+      "session": "2026-11-25",
+      "symbol": "US.QQQ",
+      "shares": 32,
+      "sale_price": 633.39,
+      "realized_gross": 387.904,
+      "implied_entry_price": 621.268,
+      "net_after_fees": 385.919,
+      "profitable": true,
+      "reason": "two_vote_scheduled_flatten",
+      "broker_order_id": "3342977"
+    },
+    {
+      "session": "2026-11-25",
+      "symbol": "US.SPY",
+      "shares": 28,
+      "sale_price": 717.15,
+      "realized_gross": 240.408,
+      "implied_entry_price": 708.564,
+      "net_after_fees": 238.423,
+      "profitable": true,
+      "reason": "two_vote_scheduled_flatten",
+      "broker_order_id": "3342978"
+    },
+    {
+      "session": "2026-11-25",
+      "symbol": "US.SPY",
+      "shares": 14,
+      "sale_price": 717.065,
+      "realized_gross": 110.25,
+      "implied_entry_price": 709.19,
+      "net_after_fees": 108.268,
+      "profitable": true,
+      "reason": "two_vote_scheduled_flatten",
+      "broker_order_id": "3342979"
+    },
+    {
+      "session": "2026-11-27",
+      "symbol": "US.QQQ",
+      "shares": 15,
+      "sale_price": 644.79,
+      "realized_gross": 75.09,
+      "implied_entry_price": 639.784,
+      "net_after_fees": 73.108,
+      "profitable": true,
+      "reason": "two_vote_opposite_agreement",
+      "broker_order_id": "3344638"
+    },
+    {
+      "session": "2026-11-27",
+      "symbol": "US.QQQ",
+      "shares": 15,
+      "sale_price": 644.67,
+      "realized_gross": 99.09,
+      "implied_entry_price": 638.064,
+      "net_after_fees": 97.108,
+      "profitable": true,
+      "reason": "two_vote_opposite_agreement",
+      "broker_order_id": "3344643"
+    },
+    {
+      "session": "2026-11-27",
+      "symbol": "US.SPY",
+      "shares": 13,
+      "sale_price": 725.466,
+      "realized_gross": 75.868,
+      "implied_entry_price": 719.63,
+      "net_after_fees": 73.886,
+      "profitable": true,
+      "reason": "user_directed_full_liquidation_2026-11-27",
+      "broker_order_id": "3344670"
+    }
+  ],
+  "method": "Implied entry price = sale price - realized gross / shares; net subtracts entry order fee, sale order fee and activity fee using planner.long_sale_net."
+}

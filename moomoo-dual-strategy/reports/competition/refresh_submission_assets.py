@@ -26,6 +26,12 @@ def write_json(path: Path, value) -> None:
     path.write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8")
 
 
+def append_final_broker_point(points, nav, high_water, at):
+    if points and points[-1][0] >= at:
+        return points
+    return points + [(at, float(nav), float(high_water))]
+
+
 def redact(value):
     if not isinstance(value, str):
         return value
@@ -368,6 +374,7 @@ def main() -> None:
             continue
         points.append((datetime.fromisoformat(after["last_mark_at"]), float(after["last_nav"]), float(after["high_water"])))
     points = sorted(set(points))
+    points = append_final_broker_point(points, nav, max(float(state["high_water"]), nav), datetime(2026, 11, 27, 18, 0, tzinfo=timezone.utc))
     with (OUT / "submission_equity.csv").open("w", newline="", encoding="utf-8") as handle:
         writer = csv.writer(handle)
         writer.writerow(["at", "nav", "high_water", "drawdown_pct"])

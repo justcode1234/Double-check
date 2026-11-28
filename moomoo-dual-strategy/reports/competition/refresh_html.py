@@ -23,7 +23,7 @@ def packaged(path):
     if any(part in EXCLUDE_PARTS for part in parts):
         return False
     name = parts[-1]
-    if name in EXCLUDE_NAMES or name.endswith(".qoder.site") or name.startswith(("Moo-Moo-Runnable-Package", "Moo-Moo-Submission-Draft-Package")):
+    if name in EXCLUDE_NAMES or name.endswith(".qoder.site") or name.startswith(("Moo-Moo-Runnable-Package", "Moo-Moo-Submission-Final-Package")):
         return False
     return any(rel == inc or rel.startswith(inc.rstrip("/") + "/") for inc in PACKAGE_INCLUDES)
 
@@ -102,8 +102,8 @@ def parse_markdown(md):
             headings.append((level, text, hid))
             body.append(f'<h{level} id="{hid}">{inline(text)}</h{level}>')
             if text.startswith("7. What worked"):
-                data = base64.b64encode((OUT / "submission_assets" / "dashboard-viewport.png").read_bytes()).decode()
-                body.append('<section class="proof"><h3>Current dashboard evidence</h3><p>Read-only competition dashboard captured 26 November 2026. The runner remains the sole order authority.</p><img src="data:image/png;base64,' + data + '" alt="Current Moo-Moo competition dashboard"></section>')
+                data = base64.b64encode((OUT / "submission_assets" / "dashboard-positive-2026-11-27.png").read_bytes()).decode()
+                body.append('<section class="proof"><h3>Current dashboard evidence</h3><p>Read-only competition dashboard captured 27 November 2026 at 15:21 UTC: NAV $100,213.59, high-water $100,414.86, cash $71,623.28 and zero order errors. The final post-close broker snapshot is $100,393.24 and fully flat.</p><img src="data:image/png;base64,' + data + '" alt="Current Moo-Moo competition dashboard"></section>')
             i += 1
             continue
         if line.strip() == "---":
@@ -176,8 +176,8 @@ def render(body, headings, results, final=False):
     reconciliation = results.get("order_reconciliation", {})
     orders_matched = reconciliation.get("matched_order_ids", 0)
     orders_total = reconciliation.get("broker_orders", 0)
-    badge = "Final · 27 Nov 2026 session reconciled" if final else "Draft v0.3 · final 27 Nov session pending"
-    footer = "Generated with Qoder Desktop · broker-reconciled paper-trading evidence · no live capital · final submission." if final else "Generated with Qoder Desktop · broker-reconciled paper-trading evidence · no live capital · report and package remain draft until the 27 November 2026 final session is reconciled."
+    badge = "Final · 27 Nov 2026 session reconciled"
+    footer = "Generated with Qoder Desktop · broker-reconciled paper-trading evidence · no live capital · final submission."
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Moo-Moo Competition Submission Report</title><style>{CSS}</style></head><body><div class="layout"><nav><div class="brand">MOO-MOO / QODER</div>{nav}</nav><main><section class="hero" id="moo-moo-adaptive-two-vote-etf-agent"><div class="eyebrow">Moomoo × Qoder AI Trading Agent Challenge</div><h1>Moo-Moo<br>Adaptive Two-Vote ETF Agent</h1><div class="badge">{badge}</div><p>Ten technical rules. One deterministic decision. Every order reconciled before the next.</p><div class="kpis"><div class="kpi"><span>CURRENT NAV</span><strong>${account['nav']:,.2f}</strong></div><div class="kpi"><span>NET CHANGE</span><strong class="{net_class}">{net_sign}${abs(net_change):,.2f}</strong></div><div class="kpi"><span>DRAWDOWN</span><strong>{account['drawdown_pct']:.4f}%</strong></div><div class="kpi"><span>ORDERS MATCHED</span><strong>{orders_matched} / {orders_total}</strong></div></div></section>{''.join(body)}<div class="footer">{footer}</div></main></div></body></html>'''
 
 
@@ -191,12 +191,12 @@ def main():
     (OUT / "Moo-Moo-Submission-Report.html").write_text(page, encoding="utf-8")
     hosted = re.sub(r'<a href="(?!https?:|#)[^"]+"[^>]*>(.*?)</a>', r"\1", page)
     package_mb = (OUT / "Moo-Moo-Runnable-Package.zip").stat().st_size / 1_000_000
-    downloads = f'''<section class="downloads"><h2>Submission downloads</h2><p>Editable deck, rendered PDF, lightweight runnable source package and public manifest. The lightweight package is self-contained for judging; the public GitHub repository is supplementary.</p><div class="download-grid"><a href="./Moo-Moo-Submission-Draft.pptx" download>Editable PowerPoint deck</a><a href="./Moo-Moo-Submission-Draft.pdf" download>Rendered PDF deck</a><a href="./Moo-Moo-Runnable-Package.zip" download>Runnable source package · {package_mb:.1f} MB</a><a href="./Moo-Moo-Runnable-Package-Manifest.json" download>Package manifest</a><a href="./Moo-Moo-Runnable-Package.sha256" download>Package SHA-256</a><a href="https://github.com/justcode1234/Double-check" target="_blank" rel="noopener noreferrer">Public source repository</a><a href="https://moomoo-qoder-challenge-rgkelnyuzbm.qoder.website/" target="_blank" rel="noopener noreferrer">Official competition handbook</a></div></section>'''
+    downloads = f'''<section class="downloads"><h2>Submission downloads</h2><p>Editable deck, rendered PDF, lightweight runnable source package and public manifest. The lightweight package is self-contained for judging; the public GitHub repository is supplementary.</p><div class="download-grid"><a href="./Moo-Moo-Submission-Final.pptx" download>Editable PowerPoint deck</a><a href="./Moo-Moo-Submission-Final.pdf" download>Rendered PDF deck</a><a href="./Moo-Moo-Runnable-Package.zip" download>Runnable source package · {package_mb:.1f} MB</a><a href="./Moo-Moo-Runnable-Package-Manifest.json" download>Package manifest</a><a href="./Moo-Moo-Runnable-Package.sha256" download>Package SHA-256</a><a href="https://github.com/justcode1234/Double-check" target="_blank" rel="noopener noreferrer">Public source repository</a><a href="https://moomoo-qoder-challenge-rgkelnyuzbm.qoder.website/" target="_blank" rel="noopener noreferrer">Official competition handbook</a></div></section>'''
     hosted = hosted.replace("</section>", "</section>" + downloads, 1)
     (OUT / "Moo-Moo-Submission-Report-Hosted.html").write_text(hosted, encoding="utf-8")
     (OUT / "dist").mkdir(exist_ok=True)
     (OUT / "dist" / "index.html").write_text(hosted, encoding="utf-8")
-    for name in ("Moo-Moo-Submission-Draft.pptx", "Moo-Moo-Submission-Draft.pdf", "Moo-Moo-Runnable-Package.zip", "Moo-Moo-Runnable-Package-Manifest.json", "Moo-Moo-Runnable-Package.sha256"):
+    for name in ("Moo-Moo-Submission-Final.pptx", "Moo-Moo-Submission-Final.pdf", "Moo-Moo-Runnable-Package.zip", "Moo-Moo-Runnable-Package-Manifest.json", "Moo-Moo-Runnable-Package.sha256"):
         shutil.copy2(OUT / name, OUT / "dist" / name)
     print(json.dumps({"headings": len(headings), "figures": page.count("<figure"), "html_bytes": len(page.encode()), "hosted_bytes": len(hosted.encode())}, indent=2))
 

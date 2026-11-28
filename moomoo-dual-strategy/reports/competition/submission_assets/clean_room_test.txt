@@ -1,0 +1,8 @@
+Clean-room verification — Moo-Moo-Runnable-Package.zip
+
+Method: extracted the lightweight ZIP into a fresh directory, created a fresh virtual environment, installed requirements.lock, and ran the full suite without PYTHONPATH from the repository.
+
+Node: Qoder Electron v24.22.1 via ELECTRON_RUN_AS_NODE=1
+Command: PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest -q -p no:cacheprovider
+Result: 1237 passed, 0 failed, 59 subtests passed, 4 pandas deprecation warnings.
+Status: MATCHES_LOCAL_SUITE

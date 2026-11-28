@@ -9,7 +9,7 @@ import pytest
 import yaml
 
 from dual_strategy.agents.specs import (
-    NY, ROOT, SignalSnapshot, SpecError, _UniqueLoader, config_digest,
+    NY, ROOT, MARKET_DATA_TOOLS, SignalSnapshot, SpecError, _UniqueLoader, config_digest,
     load_spec, preview_day, validate_snapshot, validate_spec,
 )
 
@@ -45,11 +45,16 @@ def snapshot(bundle, portfolio="A", day=17, hour=10, minute=0):
 def test_local_only_contract(bundle):
     spec, roles, digest = bundle
     assert len(digest) == 64
-    assert spec["status"] == roles["status"] == "NOT DEPLOYED"
+    assert spec["status"] == "NOT DEPLOYED"
+    assert roles["status"] == "DEPLOYING"
+    assert roles["mode"] == "forward" and roles["post_trading_review"] is True
     assert spec["api_request_ready"] is False
     assert spec["cloud_writes_enabled"] is spec["paper_execution_enabled"] is False
-    assert all(role["tool_allowlist"] == [] and role["cloud_id"] is None
-               and role["enabled"] is False for role in roles["roles"].values())
+    assert all(not role.get("deployed", False) and role.get("template_id") is None for role in roles["roles"].values())
+    assert roles["identity_id"] is roles["vault_id"] is roles["coordinator_template_id"] is None
+    assert roles["reporter_template_id"] is roles["schedule_id"] is None
+    assert roles["roles"]["researcher"]["allowed_tools"] == MARKET_DATA_TOOLS
+    assert roles["roles"]["advisor"]["enabled"] is True
     assert all(schedule["enabled"] is False and schedule["timezone"] == "America/New_York"
                for schedule in spec["schedules"].values())
     assert spec["portfolios"]["A"]["state_namespace"] != spec["portfolios"]["B"]["state_namespace"]
@@ -70,25 +75,32 @@ def test_rejects_unsafe_top_level(bundle, field, value):
         validate_spec(spec, roles)
 
 
-@pytest.mark.parametrize("role_name", [
-    "coordinator", "researcher", "signal_a", "signal_b", "risk_supervisor", "watchdog",
-    "auditor", "paper_executor", "reporter",
-])
+@pytest.mark.parametrize("role_name", ["coordinator", "researcher", "risk_auditor", "reporter"])
 @pytest.mark.parametrize("tool", ["trading_order_place", "sim_trade_order_place", "Bash", "*"])
 def test_no_live_paper_or_escape_tool_allowlists(bundle, role_name, tool):
     spec, roles, _ = bundle
-    roles["roles"][role_name]["tool_allowlist"] = [tool]
-    with pytest.raises(SpecError, match="role"):
+    roles["roles"][role_name]["tools"][0]["enabled_tools"].append(tool)
+    with pytest.raises(SpecError, match="unsafe tool allowlist"):
+        validate_spec(spec, roles)
+
+
+@pytest.mark.parametrize("tool", [
+    "trading_order_place", "account_funds", "sim_trade_input_order", "crypto_account_create_order",
+    "quote_modify_user_security",
+])
+def test_researcher_market_data_allowlist_rejects_unsafe_tools(bundle, tool):
+    spec, roles, _ = bundle
+    roles["roles"]["researcher"]["allowed_tools"].append(tool)
+    with pytest.raises(SpecError):
         validate_spec(spec, roles)
 
 
 @pytest.mark.parametrize("name,field,value", [
-    ("signal_a", "scope", ["noise_area"]), ("signal_b", "scope", ["orb", "noise_area"]),
-    ("signal_a", "engine", "llm"), ("risk_supervisor", "exposure_effect", "approve"),
-    ("risk_supervisor", "outputs", ["approval"]), ("watchdog", "exposure_effect", "increase"),
-    ("watchdog", "outputs", ["open_order"]), ("auditor", "engine", "executor"),
-    ("reporter", "exposure_effect", "increase"), ("paper_executor", "enabled", True),
-    ("coordinator", "version", "latest"), ("reporter", "cloud_id", "fake-id"),
+    ("researcher", "scope", ["orb"]), ("risk_auditor", "model", "llm"),
+    ("coordinator", "mcp_servers", [{"type": "http", "name": "moomoo", "url": "https://mcp.moomoo.com/mcp"}]),
+    ("reporter", "tools", [{"type": "agent_toolset_20260401", "enabled_tools": ["Bash"]}]),
+    ("advisor", "tools", ["Bash"]), ("coordinator", "template_id", "tmpl_fake"),
+    ("researcher", "allowed_tools", ["account_funds"]),
 ])
 def test_role_authority_and_scope_are_fixed(bundle, name, field, value):
     spec, roles, _ = bundle

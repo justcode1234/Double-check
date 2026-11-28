@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-27T16:35:00Z",
+  "generated_at": "2026-11-27T18:13:18.747757+00:00",
   "source": "moomoo-dual-strategy/reports/competition/submission_assets/submission_equity.csv",
   "initial_nav": 100000.0,
-  "completed_sessions": 4,
+  "completed_sessions": 5,
   "sessions": [
     {
       "session": "2026-11-20",
-      "last_runner_nav": 99966.675,
-      "session_return_pct": -0.033325,
+      "last_runner_nav": 99966.67499999999,
+      "session_return_pct": -0.033325000000006266,
       "end_drawdown_pct": -0.06478850205280384
     },
     {
@@ -28,31 +28,66 @@
       "last_runner_nav": 99949.85,
       "session_return_pct": -0.055850814269542415,
       "end_drawdown_pct": -0.22410727345087977
+    },
+    {
+      "session": "2026-11-27",
+      "last_runner_nav": 100393.238,
+      "session_return_pct": 0.44361047065102355,
+      "end_drawdown_pct": -0.0704,
+      "nav_source": "broker_reconciled_post_liquidation"
     }
   ],
+  "total_return_pct": 0.39323799999999576,
   "max_observed_drawdown_pct": -1.5753973262696008,
-  "annualized_sharpe_four_returns": -1.8977276947841875,
-  "sharpe_caveat": "Only four completed session returns are available; the annualized figure is computable but not statistically meaningful and is not used as a strategy claim.",
+  "return_over_max_observed_drawdown": 0.24961195086648266,
+  "annualized_sharpe_session_returns": 5.599669175188967,
+  "sharpe_caveat": "Only 5 completed session returns are available; the annualized figure is computable but not statistically meaningful and is not used as a strategy claim.",
   "current_broker_nav": 100393.238,
-  "last_runner_mark": 100388.05,
+  "last_runner_mark": 100388.04999999999,
   "broker_minus_last_runner_mark": 5.19,
-  "current_positions": "fully flat after user-directed liquidation at 15:52 UTC",
+  "current_positions": "fully flat after user-directed liquidation; final 27 Nov close reconciled",
+  "current_snapshot_note": "Final post-close broker snapshot; 27 Nov uses broker NAV and prior sessions use runner marks.",
   "worst_open_lot": null,
-  "current_snapshot_note": "Current fields are post-liquidation; session and exposure metrics above cover completed sessions through 25 Nov.",
   "exposure_metrics": {
-    "risk_snapshots": 2761,
-    "observed_seconds": 87849.8,
-    "exposure_time_pct": 93.65,
-    "duration_weighted_avg_gross_exposure_pct_of_nav": 27.244,
+    "risk_snapshots": 2913,
+    "observed_seconds": 92723.9,
+    "exposure_time_pct": 93.99,
+    "duration_weighted_avg_gross_exposure_pct_of_nav": 27.306,
     "max_gross_exposure_pct_of_nav": 82.422,
     "max_gross_exposure_usd": 81263.6,
     "sessions": [
-      {"session": "2026-11-20", "exposure_time_pct": 99.78, "duration_weighted_avg_gross_exposure_pct_of_nav": 3.876, "max_gross_exposure_pct_of_nav": 3.912},
-      {"session": "2026-11-23", "exposure_time_pct": 100.0, "duration_weighted_avg_gross_exposure_pct_of_nav": 25.069, "max_gross_exposure_pct_of_nav": 32.845},
-      {"session": "2026-11-24", "exposure_time_pct": 75.66, "duration_weighted_avg_gross_exposure_pct_of_nav": 13.743, "max_gross_exposure_pct_of_nav": 28.474},
-      {"session": "2026-11-25", "exposure_time_pct": 100.0, "duration_weighted_avg_gross_exposure_pct_of_nav": 64.526, "max_gross_exposure_pct_of_nav": 82.422}
+      {
+        "session": "2026-11-20",
+        "exposure_time_pct": 99.78,
+        "duration_weighted_avg_gross_exposure_pct_of_nav": 3.876,
+        "max_gross_exposure_pct_of_nav": 3.912
+      },
+      {
+        "session": "2026-11-23",
+        "exposure_time_pct": 100.0,
+        "duration_weighted_avg_gross_exposure_pct_of_nav": 25.069,
+        "max_gross_exposure_pct_of_nav": 32.845
+      },
+      {
+        "session": "2026-11-24",
+        "exposure_time_pct": 75.66,
+        "duration_weighted_avg_gross_exposure_pct_of_nav": 13.743,
+        "max_gross_exposure_pct_of_nav": 28.474
+      },
+      {
+        "session": "2026-11-25",
+        "exposure_time_pct": 100.0,
+        "duration_weighted_avg_gross_exposure_pct_of_nav": 64.526,
+        "max_gross_exposure_pct_of_nav": 82.422
+      },
+      {
+        "session": "2026-11-27",
+        "exposure_time_pct": 100.0,
+        "duration_weighted_avg_gross_exposure_pct_of_nav": 28.432,
+        "max_gross_exposure_pct_of_nav": 28.71
+      }
     ],
     "method": "Duration-weighted intervals between EXECUTE risk snapshots; gross exposure is absolute quoted position value divided by broker NAV. Intervals over 300 seconds are excluded."
   },
-  "final_session": "2026-11-27 half-day in progress; book flat and buying loop stopped"
+  "final_session": "2026-11-27 half-day reconciled"
 }

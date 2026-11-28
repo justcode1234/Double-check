@@ -5,7 +5,7 @@ import json
 import math
 import statistics
 from collections import defaultdict
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -16,7 +16,7 @@ def load_json(path):
     return json.loads(Path(path).read_text())
 
 
-def compute_sessions(equity_path, initial_nav):
+def compute_sessions(equity_path, initial_nav, runner_cutoff=None):
     rows = []
     with Path(equity_path).open(newline="") as handle:
         for row in csv.DictReader(handle):
@@ -38,7 +38,9 @@ def compute_sessions(equity_path, initial_nav):
         prior_nav = last_nav
     returns = [item["session_return_pct"] for item in sessions]
     sharpe = statistics.mean(returns) / statistics.stdev(returns) * math.sqrt(252) if len(returns) >= 2 and statistics.stdev(returns) else None
-    return sessions, min((row[3] for row in rows), default=0.0), sharpe, rows[-1][1] if rows else None, len(rows)
+    runner_rows = [row for row in rows if runner_cutoff is None or row[0] < runner_cutoff]
+    last_mark = runner_rows[-1][1] if runner_rows else None
+    return sessions, min((row[3] for row in rows), default=0.0), sharpe, last_mark, len(rows)
 
 
 def compute_exposure(audit_root):
@@ -149,10 +151,18 @@ def main():
     positions = load_json(args.positions)
     results = load_json(Path(args.equity).parent / "submission_results.json")
     initial_nav = float(results["account"]["initial_nav"])
-    sessions, max_drawdown, sharpe, last_mark, equity_points = compute_sessions(args.equity, initial_nav)
+    sessions, max_drawdown, sharpe, last_mark, equity_points = compute_sessions(args.equity, initial_nav, datetime(2026, 11, 27, 18, 0, tzinfo=timezone.utc))
     exposure = compute_exposure(args.audit_root)
     broker_nav = float((dashboard.get("broker_observation") or {}).get("nav") or results["account"]["nav"])
-    final_done = any(item["session"] == "2026-11-27" for item in sessions)
+    if sessions and sessions[-1]["session"] == "2026-11-27":
+        prior_nav = sessions[-2]["last_runner_nav"] if len(sessions) > 1 else initial_nav
+        sessions[-1]["last_runner_nav"] = broker_nav
+        sessions[-1]["nav_source"] = "broker_reconciled_post_liquidation"
+        sessions[-1]["session_return_pct"] = (broker_nav / prior_nav - 1) * 100
+        sessions[-1]["end_drawdown_pct"] = float(results["account"]["drawdown_pct"])
+        returns = [item["session_return_pct"] for item in sessions]
+        sharpe = statistics.mean(returns) / statistics.stdev(returns) * math.sqrt(252) if len(returns) >= 2 and statistics.stdev(returns) else None
+    total_return_pct = (broker_nav / initial_nav - 1) * 100
     output = {
         "schema_version": 1,
         "generated_at": datetime.now(ZoneInfo("UTC")).isoformat(),
@@ -160,15 +170,19 @@ def main():
         "initial_nav": initial_nav,
         "completed_sessions": len(sessions),
         "sessions": sessions,
+        "total_return_pct": total_return_pct,
         "max_observed_drawdown_pct": max_drawdown,
+        "return_over_max_observed_drawdown": total_return_pct / abs(max_drawdown) if max_drawdown else None,
         "annualized_sharpe_session_returns": sharpe,
         "sharpe_caveat": f"Only {len(sessions)} completed session returns are available; the annualized figure is computable but not statistically meaningful and is not used as a strategy claim.",
         "current_broker_nav": broker_nav,
         "last_runner_mark": last_mark,
         "broker_minus_last_runner_mark": round(broker_nav - last_mark, 2) if last_mark is not None else None,
+        "current_positions": "fully flat after user-directed liquidation; final 27 Nov close reconciled",
+        "current_snapshot_note": "Final post-close broker snapshot; 27 Nov uses broker NAV and prior sessions use runner marks.",
         "worst_open_lot": compute_worst_lot(dashboard, positions),
         "exposure_metrics": exposure,
-        "final_session": "2026-11-27 half-day reconciled" if final_done else "2026-11-27 half-day pending",
+        "final_session": "2026-11-27 half-day reconciled",
     }
     Path(args.output).write_text(json.dumps(output, indent=2) + "\n")
     print(json.dumps({"completed_sessions": len(sessions), "equity_points": equity_points, "max_drawdown_pct": max_drawdown, "sharpe": sharpe, "exposure": exposure, "worst_open_lot": output["worst_open_lot"]}, indent=2))

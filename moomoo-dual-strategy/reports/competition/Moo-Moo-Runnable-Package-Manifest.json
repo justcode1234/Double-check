@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-28T18:22:38.420310+00:00",
+  "generated_at": "2026-11-28T18:26:13.623396+00:00",
   "package": "Moo-Moo-Runnable-Package.zip",
   "includes": [
     "README.md",
@@ -1788,8 +1788,8 @@
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/submission_assets/submission_form_manifest.json",
-      "bytes": 6484,
-      "sha256": "abf7057cf0d44c40ae4694f684a83136f9f6070506f412cf49f06d3a064485fc"
+      "bytes": 7393,
+      "sha256": "9a35e9069fc67a731ed9c255b253421a89ef98ef816548353da03037172cf340"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/submission_assets/submission_results.json",
@@ -2523,7 +2523,7 @@
     "The source repository is private; this public package is the self-contained judging path.",
     "Live trading still requires the authenticated Moomoo CLI and competition paper account; no credentials or private state are included."
   ],
-  "source_head": "99d780f73c46d8816e5f931d55f7d63655502f8a",
+  "source_head": "6765ed5a5813f9157f446f2b5e913b7616560a94",
   "test_summary": {
     "run_at": "2026-11-28T17:49:46Z",
     "command": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest -q -p no:cacheprovider (Qoder Electron Node wrapper first on PATH)",

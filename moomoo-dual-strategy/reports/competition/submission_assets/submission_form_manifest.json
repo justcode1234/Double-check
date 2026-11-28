@@ -31,7 +31,7 @@
       "name": "One sentence about your project",
       "required": true,
       "status": "ready",
-      "value": "Deterministic two-vote SPY/QQQ agent with profit-only long exits and broker-reconciled risk."
+      "value": "Deterministic two-vote SPY/QQQ paper agent with profit-only long exits and broker-reconciled risk; final five-session NAV +0.39%."
     },
     {
       "name": "Presentation Link",
@@ -44,7 +44,7 @@
       "name": "Project Description",
       "required": true,
       "status": "ready",
-      "value": "Built mainly in Qoder Desktop, with other AI assistants used for some changes. Claude Code contributed source changes; the Codex independent-audit folder records an independent review.\n\nEarlier strategies were tested first; Two-vote is the final choice. I chose two votes over three to keep enough trades to show results within two weeks.\n\nMoo-Moo is a deterministic SPY/QQQ paper-trading agent. Ten rules vote on each five-minute bar; trades need two agreements and fewer than two oppositions. Entries use $20,000 lots in a $100,000 book, a $40,000/39.5%-of-NAV cap, no leverage, a 2.5% daily lock, 4% reduced sizing and a 7% halt. Longs are never sold at a loss; IVV/QQQM provide twin shorts.\n\nOrders are persisted and reconciled against Moomoo. The package includes the deck, PDF, runnable source, rules, research, tests, equity/drawdown curves, redacted logs and dashboard proof. Paper results do not predict live returns."
+      "value": "Built mainly in Qoder Desktop, with other AI assistants used for some changes. Claude Code contributed source changes; the Codex independent-audit folder records an independent review.\n\nEarlier strategies were tested first; Two-vote is the final choice. I chose two votes over three to keep enough trades to show results within two weeks.\n\nMoo-Moo is a deterministic SPY/QQQ paper-trading agent. Ten rules vote on each five-minute bar; trades need two agreements and fewer than two oppositions. Entries use $20,000 lots in a $100,000 book, a $40,000/39.5%-of-NAV cap, no leverage, a 2.5% daily lock, 4% reduced sizing and a 7% halt. Longs are never sold at a loss; IVV/QQQM provide twin shorts.\n\nEvery order is persisted and reconciled against Moomoo before the next. Final paper result after five sessions: NAV $100,393.24 (+0.39%), max observed drawdown -1.58%, fully flat at the final close, 33/33 broker orders matched. A read-only Qoder Cloud multi-agent review re-checked these numbers on 28 Nov (post-trading); its exported report, the 1,241-test suite and a 53-claim evidence matrix are in the package. Paper results do not predict live returns."
     },
     {
       "name": "Github Link",
@@ -108,6 +108,15 @@
       }
     ]
   },
+  "post_trading_cloud_review": {
+    "session_id": "sess_00wvr5ftm78cghwkrtok",
+    "completed_at": "2026-11-28T18:12:09Z",
+    "label": "post-trading review",
+    "export": "moomoo-dual-strategy/reports/competition/submission_assets/cloud_post_trading_review.md",
+    "reporter_schedule_id": "sched_74fcc62becf3bb792cbd2d67",
+    "vault_scope": "quote-only Market Data, Active",
+    "trading_or_account_calls": 0
+  },
   "independent_audits": {
     "windows": {
       "session_id": "6d2430d9-0252-5a11-acd3-56796d7b845a",
@@ -133,6 +142,11 @@
       "completed_at": "2026-11-27T06:28:00Z",
       "status": "completed",
       "report": "moomoo-dual-strategy/reports/competition/submission_assets/independent_watchdog_local.md"
+    },
+    "rubric_rescore": {
+      "weighted_score_out_of_100": 67.0,
+      "prior_score_out_of_100": 60.0,
+      "report": "moomoo-dual-strategy/reports/competition/submission_assets/independent_rubric_audit_2026-11-29.md"
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-28T17:10:51.383323+00:00",
+  "generated_at": "2026-11-28T17:17:12.639010+00:00",
   "package": "Moo-Moo-Runnable-Package.zip",
   "includes": [
     "README.md",
@@ -58,8 +58,8 @@
     },
     {
       "path": "COMPETITION_SUBMISSION_FINAL.md",
-      "bytes": 37388,
-      "sha256": "b678c6d423e4e88a30c15e2f5a14c0e0d23c472230ba3e058db962d2ee76e13a"
+      "bytes": 37667,
+      "sha256": "815f00b3057cb1a7c2704acb47cfae3ad2c121abcb3605a4a1fdaf69b5c1d63e"
     },
     {
       "path": "HISTORY.md",
@@ -1498,23 +1498,23 @@
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Final.pdf",
-      "bytes": 333318,
-      "sha256": "a495fa64586b8a987a1277c6fdf07f41877f12ecc4160847663351044a0903a2"
+      "bytes": 333331,
+      "sha256": "272b1265d38d3dc0b16eeb32b36e32c705d90474e3e7a6628b0b498a294c10b4"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Final.pptx",
-      "bytes": 258040,
-      "sha256": "35a3e5e129821271b1005d9c5f5a545549ed4a245672f5eeb4c9b988eec8cf57"
+      "bytes": 258046,
+      "sha256": "0b6e073e11da5fdfd8cb9d946075d8e61aa60f2c0b89781aa0d2d85f4033d10d"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Report-Hosted.html",
-      "bytes": 367298,
-      "sha256": "7ab3b6bd3ae1c6112f96782b4b24b9ce38a91ce408d770a6e527d6206dd64555"
+      "bytes": 367582,
+      "sha256": "cd45961d73c54a933b36780454f6af3fa4845a9eda8d42b9a52d40fe95b94c97"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Report.html",
-      "bytes": 367597,
-      "sha256": "43cff4cd62e3e88579ade020fc6ae560173ff9f4852ddfa1a13ec5fd74138178"
+      "bytes": 367881,
+      "sha256": "bf0c3a4d9c487cbcf3618275efae3bae67227f9052cf03886e3ff87c45b78782"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/SUBMISSION_COVER_NOTE.md",
@@ -2513,7 +2513,7 @@
     "The source repository is private; this public package is the self-contained judging path.",
     "Live trading still requires the authenticated Moomoo CLI and competition paper account; no credentials or private state are included."
   ],
-  "source_head": "85dcf35b189b71c108e9f9237e49086829a578f3",
+  "source_head": "07d3fc2c00f180646b93e8834989ba6a1b67f6d3",
   "test_summary": {
     "run_at": "2026-11-28T17:01:47Z",
     "command": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest -q -p no:cacheprovider (Qoder Electron Node wrapper first on PATH)",

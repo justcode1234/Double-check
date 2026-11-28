@@ -18,7 +18,7 @@
 
 Moo-Moo is a deterministic, event-driven paper-trading agent for SPY and QQQ. Ten technical rules vote on each completed five-minute bar (Noise-area is SPY-only); the agent acts only when at least two rules agree and fewer than two disagree. The indicators are correlated, so the threshold is a consensus filter—not ten independent alpha sources. Every order passes account, attribution, quote-freshness, exposure, cash, loss-limit and reconciliation gates before it can reach Moomoo's competition paper account.
 
-Earlier strategies were tested first; Two-vote is the final choice. I chose two agreeing rules rather than three because three votes would have cut trade frequency too much to show convincing results within the two-week competition.
+Earlier strategies were tested first; Two-vote is the final choice. I chose two agreeing rules rather than three because three votes would have cut trade frequency too much to show convincing results within the two-week competition. No formal two-vs-three ablation was run; this was an operational choice, not a proven optimization.
 
 The strategy evolved during the competition from a five-sleeve portfolio into a focused Two-vote book:
 
@@ -122,6 +122,8 @@ Each rule is defined for shorts and mirrored for longs. A vote switches on at it
 | 25 Nov | Never sell a long at a loss | Per-lot profit guard prevents votes, flatten, lock, halt or manual flatten from realizing a long loss. |
 | 26 Nov | Retire H; move $20k to Two-vote | H produced no entry on 23–25 Nov; capital was concentrated in the active strategy. |
 | 26 Nov | Correct short-cash NAV | Sim `balance` withholds 160% of short market value. The runner now derives cash only when the broker identity reconciles within $1; otherwise entries remain blocked. |
+
+B3, Noise-area, VWAP and ORB remain in the code and research record for lineage, but they receive no competition entries or capital in the final configuration. H ETF is retired.
 
 ---
 

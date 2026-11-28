@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-28T17:17:12.639010+00:00",
+  "generated_at": "2026-11-28T17:26:29.863789+00:00",
   "package": "Moo-Moo-Runnable-Package.zip",
   "includes": [
     "README.md",
@@ -1723,8 +1723,8 @@
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/submission_assets/independent_rubric_audit_2026-11-29.md",
-      "bytes": 3645,
-      "sha256": "7aff3fa3346c9418d7cc0720ad45aafbffdda89e81e89d84788a5388e1643a87"
+      "bytes": 3809,
+      "sha256": "f4e49ead8183ff8dea908cfff3ab5c45066094c8e91bd3c25625c5e287fe76fd"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/submission_assets/independent_watchdog_local.md",
@@ -2513,7 +2513,7 @@
     "The source repository is private; this public package is the self-contained judging path.",
     "Live trading still requires the authenticated Moomoo CLI and competition paper account; no credentials or private state are included."
   ],
-  "source_head": "07d3fc2c00f180646b93e8834989ba6a1b67f6d3",
+  "source_head": "c0af1ec388915d9bc7b5d544ad72523b73bf6623",
   "test_summary": {
     "run_at": "2026-11-28T17:01:47Z",
     "command": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest -q -p no:cacheprovider (Qoder Electron Node wrapper first on PATH)",

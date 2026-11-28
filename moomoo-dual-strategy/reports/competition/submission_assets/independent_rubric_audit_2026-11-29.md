@@ -31,5 +31,6 @@
 
 - Current report and claim C26 now state 33 orders, 32 fills and one reconciled cancellation; regenerated HTML contains no stale 30-order wording.
 - The older Windows audit is retained unchanged except for a prominent historical/superseded banner.
+- The report now explicitly states that no formal two-vs-three ablation was run and that B3, Noise-area, VWAP and ORB are research-only in the final configuration.
 - Four active Forward Templates were subsequently created: Researcher `tmpl_3633d2553085ffea2fc0b523`, Risk Auditor `tmpl_3b2212e5d265af68a23ee422`, Reporter `tmpl_e7993e4b74ad6b0c2843c5d9`, and Coordinator `tmpl_0bc04135c77b7fb26329aee7` with an Advisor.
 - No Cloud Session or Schedule is claimed until a real Identity, Vault/OAuth, evidence files and pinned Skill are available and an output can be shown.

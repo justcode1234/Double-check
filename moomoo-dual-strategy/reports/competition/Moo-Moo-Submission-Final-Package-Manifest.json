@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-28T18:18:47.331784+00:00",
+  "generated_at": "2026-11-28T18:22:39.390428+00:00",
   "package": "Moo-Moo-Submission-Final-Package.zip",
-  "source_head": "7ac58b0829eec53ccb2ff46ef3fe168e6e8d4273",
-  "working_tree_entries": 31,
+  "source_head": "99d780f73c46d8816e5f931d55f7d63655502f8a",
+  "working_tree_entries": 8,
   "draft": false,
   "includes": [
     "README.md",
@@ -3402,27 +3402,27 @@
     {
       "path": "moomoo-dual-strategy/reports/competition/Moo-Moo-Runnable-Package-Manifest.json",
       "bytes": 100348,
-      "sha256": "e98d82dd3b789fba8310a476ed98746bba15c3dee02ef6c0e39e88e4aa18af91"
+      "sha256": "891693fe9a0fd1555791e39cee15cf0d46f9b0004a547b8f39d141b4ae125789"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/Moo-Moo-Runnable-Package.sha256",
       "bytes": 95,
-      "sha256": "41cdda7e9a0452f7d8aa8ca9b114172d6d8aafdc66a5f17d84209a39bdbfb7e9"
+      "sha256": "a1255374a533b91334712235770d03ecffd2426bb942d0a2fd5eb4311118edc9"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/Moo-Moo-Runnable-Package.zip",
-      "bytes": 28439450,
-      "sha256": "6cae0d2b35cacd84dc6d07ac59274de85994941468b98fc51bd4cf6d7f81e343"
+      "bytes": 28439360,
+      "sha256": "a2c57ecb810ce32a9edad7edfbd2b6d2b7cff5ac5c0f52aa3b7bd3d4e8d08dd9"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Final.pdf",
-      "bytes": 333659,
-      "sha256": "3afd67874eceda396ff227872cb1dafcf8e6e780daf22fd6e7bc128b9ffdce7d"
+      "bytes": 333610,
+      "sha256": "19f2fed03393b0437de148924e214e25d279c26c1c5b67a947249a3117d5ed07"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Final.pptx",
-      "bytes": 258172,
-      "sha256": "9ae135192c2f2947ac26921a16f4a12b863ae389edf34c965575e35544b2ae4c"
+      "bytes": 258151,
+      "sha256": "59840a50828b709922fedb91c459ca7fbed3945dbed728359d1cdaca43216de1"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Report-Hosted.html",

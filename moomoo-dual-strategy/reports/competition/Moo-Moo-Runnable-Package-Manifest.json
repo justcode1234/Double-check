@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-28T16:31:17.370324+00:00",
+  "generated_at": "2026-11-28T16:40:50.313931+00:00",
   "package": "Moo-Moo-Runnable-Package.zip",
   "includes": [
     "README.md",
@@ -47,8 +47,8 @@
     "this manifest",
     "the external checksum"
   ],
-  "payload_file_count": 488,
-  "total_zip_file_count": 489,
+  "payload_file_count": 489,
+  "total_zip_file_count": 490,
   "manifest_included": true,
   "files": [
     {
@@ -1602,9 +1602,14 @@
       "sha256": "e7f9f82a6b497b62aeb56fe389b84a3f84631d2d010f89e43754f83bccff8c34"
     },
     {
+      "path": "moomoo-dual-strategy/reports/competition/submission_assets/cloud_forward_payloads.json",
+      "bytes": 26579,
+      "sha256": "c5464eb854400cb528cbf6d755c46dd43090e0e196561d208d7aa3c4646a42d4"
+    },
+    {
       "path": "moomoo-dual-strategy/reports/competition/submission_assets/cloud_post_trading_discovery.md",
-      "bytes": 7014,
-      "sha256": "88a4cfaed4c989a383e2a0e058690ee9e5e4557cf2c4468f7047c086f78c32c8"
+      "bytes": 7365,
+      "sha256": "f826869984b15cefe1f90314c5efe53d7eba530c1aace6ebd2c4889c2de3b7d7"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/submission_assets/dashboard-current.png",
@@ -1669,7 +1674,7 @@
     {
       "path": "moomoo-dual-strategy/reports/competition/submission_assets/html_report_qa.json",
       "bytes": 3758,
-      "sha256": "5ff10c6a04fa7a5701854dd53417ced2394524e51ea562a07fae5ec109d3d0a5"
+      "sha256": "cdd107a4b4cf3f56e599c48348989ab080125e6207840d299aa32543728ecc41"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/submission_assets/independent_audit_windows.json",
@@ -1728,8 +1733,8 @@
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/submission_assets/peer_evidence_manifest.json",
-      "bytes": 5467,
-      "sha256": "21c1faa20cb48f89891bedc2ee1d24de121ff890b421ac4f86ba80d986335da7"
+      "bytes": 5498,
+      "sha256": "16d11ed8a2ff45df72cea69c15f80d2b236880518d38f09f9c17b1721210372f"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/submission_assets/public-site-live.png",
@@ -2498,7 +2503,7 @@
     "The source repository is private; this public package is the self-contained judging path.",
     "Live trading still requires the authenticated Moomoo CLI and competition paper account; no credentials or private state are included."
   ],
-  "source_head": "bd7c8f8fe61c9a08cb0d8473fdf9c5acf9ee39f7",
+  "source_head": "656e2d0a95dc64b16731a4576af24cf6cda1ad9a",
   "test_summary": {
     "run_at": "2026-11-28T05:10:14Z",
     "command": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest -q -p no:cacheprovider",

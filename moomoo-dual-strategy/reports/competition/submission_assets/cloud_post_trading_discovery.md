@@ -95,3 +95,5 @@ Cloud ZIP: `two-vote-signal-check/two-vote-signal-check-cloud.zip`
 Size: 446,111 bytes; 78 files; one top-level `two-vote-signal-check/` directory; uncompressed 1,202,608 bytes.
 SHA-256: `bd74742fc35b3950d78d843b4800d5d3f92619b6bee562518e39f60d8efb7b6b`.
 The ZIP carries repository vote code and config under `repo/moomoo-dual-strategy/`, contains no credentials/private paths, and its extracted script reproduces the expected JSON outside the repo. The independent baseline subagent was rejected by the user and was not retried; deterministic runner parity is the acceptance evidence.
+
+Forward deployment payloads are prepared in `cloud_forward_payloads.json`: researcher, risk auditor, reporter and coordinator Templates, the coordinator Session request and the Asia/Shanghai reporter Schedule. The researcher toolset contains all 107 explicit per-tool policies; resource IDs remain placeholders until the user/Mac setup returns them.

@@ -51,7 +51,7 @@
     "external_sha256_matches": true,
     "forbidden_entries": 0,
     "private_path_leaks": 0,
-    "payload_file_count": 488,
+    "payload_file_count": 489,
     "status": "PASS"
   },
   "hosted_variant": {

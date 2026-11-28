@@ -98,8 +98,8 @@
   "linux": {
     "role": "Sole execution host and source of current broker-reconciled results, final report, deck and package.",
     "current_evidence": [
-      "30/30 broker order IDs reconciled to runner evidence.",
-      "Current dashboard capture and 2,601 EXECUTE risk snapshots.",
+      "33/33 broker order IDs reconciled to runner evidence.",
+      "Current dashboard capture and 2,913 EXECUTE risk snapshots across five completed sessions.",
       "Redacted trade and decision logs.",
       "Current source, config, tests, backtest and submission artifacts."
     ]

@@ -4,7 +4,7 @@
   "report": "moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Report.html",
   "method": "Local file opened in the in-app browser; HTMLParser link validation; accessibility snapshot; console inspection; mobile and forced-desktop captures. Final package audit extracted the lightweight ZIP and revalidated every packaged local link, README/COMPETITION link, manifest hash and forbidden-name/path leak checks.",
   "results": {
-    "local_links": 18,
+    "local_links": 20,
     "missing_local_links": 0,
     "non_packaged_links_neutralized": 4,
     "h1_count": 1,

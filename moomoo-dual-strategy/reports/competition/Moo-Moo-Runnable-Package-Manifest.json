@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-28T16:20:22.026735+00:00",
+  "generated_at": "2026-11-28T16:31:17.370324+00:00",
   "package": "Moo-Moo-Runnable-Package.zip",
   "includes": [
     "README.md",
@@ -53,13 +53,13 @@
   "files": [
     {
       "path": "COMPETITION.md",
-      "bytes": 21864,
-      "sha256": "fb3397967d4c6c718e2d89dac5377230e876583f3cb0d63e172a7f06ed6c0795"
+      "bytes": 22159,
+      "sha256": "ee0783cac83510acafbd93135613f689cdf3e80cc949b9fac042630c4be4813e"
     },
     {
       "path": "COMPETITION_SUBMISSION_DRAFT.md",
-      "bytes": 35612,
-      "sha256": "174a1724e79e685605abb4e73a0fc0ba7475ff5e84a3f83e35bcc190973b4308"
+      "bytes": 36685,
+      "sha256": "8f67b868abb066cad441306da9b58334a310cc25ff0562c86a82bb779e39dc5f"
     },
     {
       "path": "HISTORY.md",
@@ -1493,28 +1493,28 @@
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Final.pdf",
-      "bytes": 333135,
-      "sha256": "a8101484e359a79b79268b52a7bb0705391d3efa6186d1f304709a27bf19dad7"
+      "bytes": 333171,
+      "sha256": "991d8af0024edd1c75ce90a29022805723f53fa0a7d59a350f8436d25a0c2daa"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Final.pptx",
-      "bytes": 258048,
-      "sha256": "33d53a5846e32f33b72aa575446f2a4ddbebc77d30d89721c0c8d11b44d02f65"
+      "bytes": 258025,
+      "sha256": "39cba83fd12599190762d8d72fbd09962a80edf85849fd89abc54eb5a1334965"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Report-Hosted.html",
-      "bytes": 365658,
-      "sha256": "c95d088cb4404f5b8124cf3e07ef657f97588d02fdfa242b7a89f6f4ae75b922"
+      "bytes": 366595,
+      "sha256": "1274b0638e03e8f3c639f4879710ccc07efa07c23315946f84a80a7b0283ebf6"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Report.html",
-      "bytes": 365707,
-      "sha256": "8fc2d4e4fba9e9073a6bbae76f169eda6484ca85875961e297f246e2807d7aee"
+      "bytes": 366771,
+      "sha256": "ccc273acacff012cff731776c150c7743dd99665ae656a47e50e0dc5bd7dd8bb"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/SUBMISSION_COVER_NOTE.md",
-      "bytes": 4528,
-      "sha256": "a9a3f16ed450a323ad916df2800afed612086f62026c50d4ef87987043e136bc"
+      "bytes": 4801,
+      "sha256": "6c2a90aeb1896c06b953c04a6259170fe0c6edb59dc7b9b2852784dd2b25eb74"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/audit_long_sales.py",
@@ -1583,13 +1583,13 @@
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/submission_assets/claim_evidence_matrix.csv",
-      "bytes": 16915,
-      "sha256": "e983d8e670b97a7cc3cdf656df9c97ee9f58332072e8c7b8977eac40b325b37b"
+      "bytes": 17667,
+      "sha256": "9f1d45cfd710feaf3fba985f8c0c350ea488555444ccd14f097804c0e66bcfbd"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/submission_assets/claim_evidence_matrix.json",
       "bytes": 2280,
-      "sha256": "c241b6b19aae15cc85e1596dc58924658912a3a4df9d1e84d36902e3e5a9ef08"
+      "sha256": "30c35dd78dd23c01e58b75c8eb4f38a872bde7ce1870a577c8c3d70bbc157b33"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/submission_assets/clean_room_test.txt",
@@ -1669,7 +1669,7 @@
     {
       "path": "moomoo-dual-strategy/reports/competition/submission_assets/html_report_qa.json",
       "bytes": 3758,
-      "sha256": "251c0b86b97ff15e96b04e2645a29a6b6911f4746c29257e799662cbd55cc4b0"
+      "sha256": "5ff10c6a04fa7a5701854dd53417ced2394524e51ea562a07fae5ec109d3d0a5"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/submission_assets/independent_audit_windows.json",
@@ -2498,7 +2498,7 @@
     "The source repository is private; this public package is the self-contained judging path.",
     "Live trading still requires the authenticated Moomoo CLI and competition paper account; no credentials or private state are included."
   ],
-  "source_head": "db5f60a71903a5882a782349c0d5bed36397c5cc",
+  "source_head": "bd7c8f8fe61c9a08cb0d8473fdf9c5acf9ee39f7",
   "test_summary": {
     "run_at": "2026-11-28T05:10:14Z",
     "command": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest -q -p no:cacheprovider",

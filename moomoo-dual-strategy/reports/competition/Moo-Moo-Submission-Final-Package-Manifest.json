@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-28T17:08:23.983534+00:00",
+  "generated_at": "2026-11-28T17:10:52.322050+00:00",
   "package": "Moo-Moo-Submission-Final-Package.zip",
-  "source_head": "727381ba8226359ce00c907a299e7622e8219186",
-  "working_tree_entries": 36,
+  "source_head": "85dcf35b189b71c108e9f9237e49086829a578f3",
+  "working_tree_entries": 11,
   "draft": false,
   "includes": [
     "README.md",
     "COMPETITION.md",
-    "COMPETITION_SUBMISSION_DRAFT.md",
+    "COMPETITION_SUBMISSION_FINAL.md",
     "HISTORY.md",
     "two-vote-signal-check",
     "start.py",
@@ -55,7 +55,7 @@
       "sha256": "668a9c5e171799d22b2e35c4c29b9989265b6f45ccd84b2f74748e28cd9c5dab"
     },
     {
-      "path": "COMPETITION_SUBMISSION_DRAFT.md",
+      "path": "COMPETITION_SUBMISSION_FINAL.md",
       "bytes": 37388,
       "sha256": "b678c6d423e4e88a30c15e2f5a14c0e0d23c472230ba3e058db962d2ee76e13a"
     },
@@ -3402,17 +3402,17 @@
     {
       "path": "moomoo-dual-strategy/reports/competition/Moo-Moo-Runnable-Package-Manifest.json",
       "bytes": 99906,
-      "sha256": "81e0d15118f0e469f2e1b68c371810f3912e2625929d07feeca7dc0360945855"
+      "sha256": "d0af47f9fb8a69938c9168c0c297455175755b018b05c3582b88a8fdaffc08c5"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/Moo-Moo-Runnable-Package.sha256",
       "bytes": 95,
-      "sha256": "0b2af145768699ebc3d8ff2d30d4e3d5fd37086006e4db40277c0a1cd2c77b89"
+      "sha256": "f51960a6c63da5f778954152c1515bf3004f30e55d322e784bab75c9f4b81113"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/Moo-Moo-Runnable-Package.zip",
-      "bytes": 28422968,
-      "sha256": "45867156d1664b20aec23f1cc0f02a763dfa4a1bb9dc959d30bd16a304be1f85"
+      "bytes": 28422970,
+      "sha256": "c57af3c21b85842bad583861e5ac7483211944dbf90b6d360ed659efba487d77"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Final.pdf",
@@ -3482,7 +3482,7 @@
     {
       "path": "moomoo-dual-strategy/reports/competition/refresh_html.py",
       "bytes": 15650,
-      "sha256": "2496edbe92904157b5ef064ca2f657e3065a73a4cc90c9034c8cb0b9871e5b22"
+      "sha256": "915c724ab2e49def266c352771d4e3a0bf943c8d632161d2914225561b9c640c"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/refresh_session_performance.py",

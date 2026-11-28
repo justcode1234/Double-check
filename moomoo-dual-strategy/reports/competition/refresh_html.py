@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 PROJECT = Path(__file__).resolve().parents[2]
 OUT = Path(__file__).resolve().parent
-MARKDOWN = ROOT / "COMPETITION_SUBMISSION_DRAFT.md"
+MARKDOWN = ROOT / "COMPETITION_SUBMISSION_FINAL.md"
 RESULTS = OUT / "submission_assets" / "submission_results.json"
 PACKAGE_INCLUDES = json.loads((OUT / "Moo-Moo-Runnable-Package-Manifest.json").read_text(encoding="utf-8"))["includes"]
 EXCLUDE_PARTS = {"private", ".venv", ".git", ".pytest_cache", "__pycache__", "node_modules", "dist", ".qoder-office-pptx-locks"}

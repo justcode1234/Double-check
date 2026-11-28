@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-28T17:08:22.994757+00:00",
+  "generated_at": "2026-11-28T17:10:51.383323+00:00",
   "package": "Moo-Moo-Runnable-Package.zip",
   "includes": [
     "README.md",
     "COMPETITION.md",
-    "COMPETITION_SUBMISSION_DRAFT.md",
+    "COMPETITION_SUBMISSION_FINAL.md",
     "HISTORY.md",
     "two-vote-signal-check",
     "start.py",
@@ -57,7 +57,7 @@
       "sha256": "668a9c5e171799d22b2e35c4c29b9989265b6f45ccd84b2f74748e28cd9c5dab"
     },
     {
-      "path": "COMPETITION_SUBMISSION_DRAFT.md",
+      "path": "COMPETITION_SUBMISSION_FINAL.md",
       "bytes": 37388,
       "sha256": "b678c6d423e4e88a30c15e2f5a14c0e0d23c472230ba3e058db962d2ee76e13a"
     },
@@ -1564,7 +1564,7 @@
     {
       "path": "moomoo-dual-strategy/reports/competition/refresh_html.py",
       "bytes": 15650,
-      "sha256": "2496edbe92904157b5ef064ca2f657e3065a73a4cc90c9034c8cb0b9871e5b22"
+      "sha256": "915c724ab2e49def266c352771d4e3a0bf943c8d632161d2914225561b9c640c"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/refresh_session_performance.py",
@@ -2513,7 +2513,7 @@
     "The source repository is private; this public package is the self-contained judging path.",
     "Live trading still requires the authenticated Moomoo CLI and competition paper account; no credentials or private state are included."
   ],
-  "source_head": "727381ba8226359ce00c907a299e7622e8219186",
+  "source_head": "85dcf35b189b71c108e9f9237e49086829a578f3",
   "test_summary": {
     "run_at": "2026-11-28T17:01:47Z",
     "command": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest -q -p no:cacheprovider (Qoder Electron Node wrapper first on PATH)",

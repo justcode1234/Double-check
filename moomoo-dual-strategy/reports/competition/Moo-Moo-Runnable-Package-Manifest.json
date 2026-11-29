@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-28T18:26:13.623396+00:00",
+  "generated_at": "2026-11-29T08:28:54.947458+00:00",
   "package": "Moo-Moo-Runnable-Package.zip",
   "includes": [
     "README.md",
@@ -58,8 +58,8 @@
     },
     {
       "path": "COMPETITION_SUBMISSION_FINAL.md",
-      "bytes": 40028,
-      "sha256": "ecdba83082710db2c6bf0b6cba074dac27acdc7cb5f0c29e10007aee7e2aba22"
+      "bytes": 39984,
+      "sha256": "055aceda37c10095942a26bc24dbc5baada88d40be5f6a60753455882a5d25a0"
     },
     {
       "path": "HISTORY.md",
@@ -1508,13 +1508,13 @@
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Report-Hosted.html",
-      "bytes": 369667,
-      "sha256": "acf295c179d4781262e05fc41c4e0d81f5504b02d86a963f0fb5ce6428a7d0e1"
+      "bytes": 369623,
+      "sha256": "f9689312dd76b48b38a60cab162b34ac8639c0fac61503ae9a424bcf920869a6"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Report.html",
-      "bytes": 370206,
-      "sha256": "5cfa43b6905dd2a31f0fe3eca63c5512630fe887f0f08e9bfeb1c12c97d5f467"
+      "bytes": 370162,
+      "sha256": "cb01f600ad2c0dbf11c2b8bd0b1c85cc9721127af3ad9b381639f3127607ba22"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/SUBMISSION_COVER_NOTE.md",
@@ -1788,8 +1788,8 @@
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/submission_assets/submission_form_manifest.json",
-      "bytes": 7393,
-      "sha256": "9a35e9069fc67a731ed9c255b253421a89ef98ef816548353da03037172cf340"
+      "bytes": 7197,
+      "sha256": "672f8beb4440ad874d5f9e75c7470c40b3b3a2181b01843c5b91ca603c7a2a62"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/submission_assets/submission_results.json",
@@ -2523,7 +2523,7 @@
     "The source repository is private; this public package is the self-contained judging path.",
     "Live trading still requires the authenticated Moomoo CLI and competition paper account; no credentials or private state are included."
   ],
-  "source_head": "6765ed5a5813f9157f446f2b5e913b7616560a94",
+  "source_head": "c27d7c07e5ef7543e338cf80d414f610d5a196c0",
   "test_summary": {
     "run_at": "2026-11-28T17:49:46Z",
     "command": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest -q -p no:cacheprovider (Qoder Electron Node wrapper first on PATH)",

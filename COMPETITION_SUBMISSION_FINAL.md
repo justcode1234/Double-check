@@ -271,7 +271,7 @@ The dashboard DOM regression was run with Qoder's bundled Node v24.22.1 runtime 
 
 ### 5.4 Claim-to-evidence audit
 
-Fifty-three material report/deck claims are mapped in the [claim matrix](moomoo-dual-strategy/reports/competition/submission_assets/claim_evidence_matrix.csv) and [machine-readable summary](moomoo-dual-strategy/reports/competition/submission_assets/claim_evidence_matrix.json): 46 verified directly, one verified manually, one verified historically, two peer-attested and three verified with disclosed gaps; no claim remains partial. The final 27 November session is reconciled and no longer pending. A fresh [independent Windows rubric re-audit](moomoo-dual-strategy/reports/competition/submission_assets/independent_rubric_audit_2026-11-29.md) scored the prior public snapshot 67.0/100 versus 60.0 previously; its documentation-drift finding has since been fixed locally.
+Fifty-three material report/deck claims are mapped in the [claim matrix](moomoo-dual-strategy/reports/competition/submission_assets/claim_evidence_matrix.csv) and [machine-readable summary](moomoo-dual-strategy/reports/competition/submission_assets/claim_evidence_matrix.json): 46 verified directly, one verified manually, one verified historically, two peer-attested and three verified with disclosed gaps; no claim remains partial. The final 27 November session is reconciled and no longer pending. A fresh [independent Windows rubric re-audit](moomoo-dual-strategy/reports/competition/submission_assets/independent_rubric_audit_2026-11-29.md) of the prior public snapshot found documentation drift, which has since been fixed.
 
 ### 5.5 Broker reconciliation
 

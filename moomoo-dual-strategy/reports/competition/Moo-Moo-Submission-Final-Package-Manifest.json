@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-28T18:26:14.626749+00:00",
+  "generated_at": "2026-11-29T08:28:56.214471+00:00",
   "package": "Moo-Moo-Submission-Final-Package.zip",
-  "source_head": "6765ed5a5813f9157f446f2b5e913b7616560a94",
-  "working_tree_entries": 7,
+  "source_head": "c27d7c07e5ef7543e338cf80d414f610d5a196c0",
+  "working_tree_entries": 10,
   "draft": false,
   "includes": [
     "README.md",
@@ -56,8 +56,8 @@
     },
     {
       "path": "COMPETITION_SUBMISSION_FINAL.md",
-      "bytes": 40028,
-      "sha256": "ecdba83082710db2c6bf0b6cba074dac27acdc7cb5f0c29e10007aee7e2aba22"
+      "bytes": 39984,
+      "sha256": "055aceda37c10095942a26bc24dbc5baada88d40be5f6a60753455882a5d25a0"
     },
     {
       "path": "HISTORY.md",
@@ -3402,17 +3402,17 @@
     {
       "path": "moomoo-dual-strategy/reports/competition/Moo-Moo-Runnable-Package-Manifest.json",
       "bytes": 100348,
-      "sha256": "e05e68a76c29a9c8864a0523e7d5f22c84eb76cb8a18ed3fa702ab1ebcfeeb27"
+      "sha256": "e284533ad7f859988e8ab4f119e45360c60af8ed45586c9cf29e701af69f9b0c"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/Moo-Moo-Runnable-Package.sha256",
       "bytes": 95,
-      "sha256": "2ba6071d35b84a13c98cc1176b5ccb2d20637623afef963f1688994e75785395"
+      "sha256": "ef145c6ce66857ea6034e111b86b6c819a07cad531677149bb9e91baccaefc56"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/Moo-Moo-Runnable-Package.zip",
-      "bytes": 28439705,
-      "sha256": "b2e33091e747dc13da5b33c363a258da28e0a5b9913a796d527da92d991ce5f0"
+      "bytes": 28439558,
+      "sha256": "f2f41473e04af90e422b92d0b50650a3e1ecaef5ed7b987809cf9e2cc17c6aa0"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Final.pdf",
@@ -3426,13 +3426,13 @@
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Report-Hosted.html",
-      "bytes": 369667,
-      "sha256": "acf295c179d4781262e05fc41c4e0d81f5504b02d86a963f0fb5ce6428a7d0e1"
+      "bytes": 369623,
+      "sha256": "f9689312dd76b48b38a60cab162b34ac8639c0fac61503ae9a424bcf920869a6"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/Moo-Moo-Submission-Report.html",
-      "bytes": 370206,
-      "sha256": "5cfa43b6905dd2a31f0fe3eca63c5512630fe887f0f08e9bfeb1c12c97d5f467"
+      "bytes": 370162,
+      "sha256": "cb01f600ad2c0dbf11c2b8bd0b1c85cc9721127af3ad9b381639f3127607ba22"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/SUBMISSION_COVER_NOTE.md",
@@ -3706,8 +3706,8 @@
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/submission_assets/submission_form_manifest.json",
-      "bytes": 7393,
-      "sha256": "9a35e9069fc67a731ed9c255b253421a89ef98ef816548353da03037172cf340"
+      "bytes": 7197,
+      "sha256": "672f8beb4440ad874d5f9e75c7470c40b3b3a2181b01843c5b91ca603c7a2a62"
     },
     {
       "path": "moomoo-dual-strategy/reports/competition/submission_assets/submission_results.json",
@@ -4617,7 +4617,7 @@
         "name": "One sentence about your project",
         "required": true,
         "status": "ready",
-        "value": "Deterministic two-vote SPY/QQQ paper agent with profit-only long exits and broker-reconciled risk; final five-session NAV +0.39%."
+        "value": "Deterministic two-vote SPY/QQQ agent with profit-only long exits and reconciled risk; final +0.39%."
       },
       {
         "name": "Presentation Link",
@@ -4630,7 +4630,7 @@
         "name": "Project Description",
         "required": true,
         "status": "ready",
-        "value": "Built mainly in Qoder Desktop, with other AI assistants used for some changes. Claude Code contributed source changes; the Codex independent-audit folder records an independent review.\n\nEarlier strategies were tested first; Two-vote is the final choice. I chose two votes over three to keep enough trades to show results within two weeks.\n\nMoo-Moo is a deterministic SPY/QQQ paper-trading agent. Ten rules vote on each five-minute bar; trades need two agreements and fewer than two oppositions. Entries use $20,000 lots in a $100,000 book, a $40,000/39.5%-of-NAV cap, no leverage, a 2.5% daily lock, 4% reduced sizing and a 7% halt. Longs are never sold at a loss; IVV/QQQM provide twin shorts.\n\nEvery order is persisted and reconciled against Moomoo before the next. Final paper result after five sessions: NAV $100,393.24 (+0.39%), max observed drawdown -1.58%, fully flat at the final close, 33/33 broker orders matched. A read-only Qoder Cloud multi-agent review re-checked these numbers on 28 Nov (post-trading); its exported report, the 1,241-test suite and a 53-claim evidence matrix are in the package. Paper results do not predict live returns."
+        "value": "Built mainly in Qoder Desktop, with other AI assistants used for some changes (Claude Code) and an audit (Codex).\n\nAfter testing earlier strategies, I chose two votes over three to keep enough trades to show results in two weeks.\n\nMoo-Moo is a deterministic SPY/QQQ paper agent. Ten rules vote on each five-minute bar; trades need 2+ agreeing and fewer than 2 opposing. $20,000 lots in a $100,000 book, a $40,000/39.5%-of-NAV cap, no leverage, a 2.5% daily lock, 4% reduced sizing and a 7% halt. Since 25 Nov, longs are never sold at a loss; IVV/QQQM provide twin shorts.\n\nEvery order is reconciled against Moomoo before the next. Result after five sessions: NAV $100,393.24 (+0.39%), max drawdown -1.58%, flat at the close, 33/33 orders matched. A read-only Qoder Cloud multi-agent review re-checked these on 28 Nov (post-trading). The package has its report, a reusable two-vote-signal-check skill, 1,241 tests and a 53-claim evidence matrix. Paper results do not predict live returns."
       },
       {
         "name": "Github Link",
